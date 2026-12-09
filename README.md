@@ -91,7 +91,7 @@ Response:
   "posts": [
     {
       // Same value for every translation of this post
-      "id": "01M9E2012AXE9FSA1HNDXW8EEE",
+      "id": "01M9E308XM3RWZS1W96JBC2G14",
       "slug": "home-automation-with-raspberry-pi",
       "locale": "fr",
       "title": "Automatisation domestique avec Raspberry Pi",
@@ -104,8 +104,10 @@ Response:
       "readingTime": 3,
       // null when the post has no featured image
       "cover": {
-        // Absolute URL of the original file, readable without authentication
-        "url": "https://blog.thibaultvieux.com/_emdash/api/media/file/01M9E2010KPDXVKJYCT0FKZ66V.webp",
+        // Absolute URL of the original file, readable without authentication.
+        // Fine for <img> and for a server-side fetch; it sends no CORS header,
+        // so a browser fetch() from another origin cannot read its bytes.
+        "url": "https://blog.thibaultvieux.com/_emdash/api/media/file/01M9E307RMAAGC8CP883NECKGY.webp",
         "alt": "Carte Remote GPIO",
         "width": 1024,
         "height": 576,
@@ -173,7 +175,9 @@ bunx wrangler d1 execute thibaultvieux-blog --local --file scripts/post-seed.sql
 bun run deploy
 ```
 
-This builds the site and uploads the Worker `thibaultvieux-blog` to the Cloudflare account in `wrangler.jsonc`. Pending EmDash database migrations run on the first request after a deploy. Content and media live in D1 and R2 and are not touched by a deploy.
+This builds the site and uploads the Worker `thibaultvieux-blog` to the Cloudflare account in `wrangler.jsonc`. Content and media live in D1 and R2 and are not touched by a deploy.
+
+After an EmDash upgrade, pending database migrations run on the first request. Until they finish, pages answer 503 "Database migrations are required"; on the empty database that took about two minutes. To watch them, or to apply them before deploying, run `bunx emdash migrate --status --wrangler-config wrangler.jsonc` with `CLOUDFLARE_API_TOKEN` set (see [core migrations](https://docs.emdashcms.com/deployment/core-migrations/)).
 
 | Resource | Name | Binding |
 |---|---|---|
