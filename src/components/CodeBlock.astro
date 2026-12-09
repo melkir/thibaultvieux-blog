@@ -1,0 +1,50 @@
+---
+/**
+ * Portable Text code block with syntax highlighting.
+ *
+ * Replaces EmDash's built-in code block, which prints the code without
+ * highlighting. It keeps the same class names, so the code styles in
+ * prose.css apply to both.
+ */
+import { highlight } from "../utils/highlight";
+
+interface Props {
+	node: {
+		_type: "code";
+		_key: string;
+		code: string;
+		language?: string;
+		filename?: string;
+	};
+}
+
+const { node } = Astro.props;
+
+if (!node?.code) {
+	return null;
+}
+
+const { code, language, filename } = node;
+const html = await highlight(code, language);
+---
+
+<div class="emdash-code" data-language={language || undefined}>
+	{filename && <div class="emdash-code-filename">{filename}</div>}
+	<Fragment set:html={html} />
+</div>
+
+<style>
+	.emdash-code {
+		margin: 1.5rem 0;
+	}
+
+	.emdash-code :global(pre) {
+		margin: 0;
+		overflow-x: auto;
+	}
+
+	.emdash-code :global(pre:focus-visible) {
+		outline: 2px solid var(--color-brand);
+		outline-offset: -4px;
+	}
+</style>
