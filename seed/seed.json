@@ -1,14 +1,15 @@
 {
 	"$schema": "https://emdashcms.com/seed.schema.json",
 	"version": "1",
+	"defaultLocale": "en",
 	"meta": {
-		"name": "Blog Starter",
-		"description": "A blog with posts and pages",
-		"author": "EmDash"
+		"name": "Thibault Vieux — Blog",
+		"description": "Blog schema, navigation and the first post in English, French and Japanese",
+		"author": "Thibault Vieux"
 	},
 	"settings": {
-		"title": "My Blog",
-		"tagline": "Thoughts on building for the web"
+		"title": "Thibault Vieux",
+		"tagline": "Notes on software, hardware and things I build."
 	},
 	"collections": [
 		{
@@ -16,7 +17,13 @@
 			"label": "Posts",
 			"labelSingular": "Post",
 			"urlPattern": "/posts/{slug}",
-			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
 			"commentsEnabled": true,
 			"fields": [
 				{
@@ -49,7 +56,13 @@
 			"label": "Pages",
 			"labelSingular": "Page",
 			"urlPattern": "/pages/{slug}",
-			"supports": ["drafts", "revisions", "preview", "search", "seo"],
+			"supports": [
+				"drafts",
+				"revisions",
+				"preview",
+				"search",
+				"seo"
+			],
 			"fields": [
 				{
 					"slug": "title",
@@ -69,69 +82,166 @@
 	],
 	"taxonomies": [
 		{
+			"id": "tax-category",
 			"name": "category",
 			"label": "Categories",
 			"labelSingular": "Category",
+			"locale": "en",
 			"hierarchical": true,
-			"collections": ["posts"],
+			"collections": [
+				"posts"
+			],
 			"terms": [
 				{
-					"slug": "development",
-					"label": "Development"
-				},
-				{
-					"slug": "design",
-					"label": "Design"
-				},
-				{
-					"slug": "notes",
-					"label": "Notes"
+					"id": "term-projects",
+					"slug": "projects",
+					"label": "Projects",
+					"locale": "en"
 				}
 			]
 		},
 		{
+			"id": "tax-category-fr",
+			"name": "category",
+			"label": "Catégories",
+			"labelSingular": "Catégorie",
+			"locale": "fr",
+			"translationOf": "tax-category",
+			"terms": [
+				{
+					"id": "term-projects-fr",
+					"slug": "projects",
+					"label": "Projets",
+					"locale": "fr",
+					"translationOf": "term-projects"
+				}
+			]
+		},
+		{
+			"id": "tax-category-ja",
+			"name": "category",
+			"label": "カテゴリー",
+			"labelSingular": "カテゴリー",
+			"locale": "ja",
+			"translationOf": "tax-category",
+			"terms": [
+				{
+					"id": "term-projects-ja",
+					"slug": "projects",
+					"label": "プロジェクト",
+					"locale": "ja",
+					"translationOf": "term-projects"
+				}
+			]
+		},
+		{
+			"id": "tax-tag",
 			"name": "tag",
 			"label": "Tags",
 			"labelSingular": "Tag",
+			"locale": "en",
 			"hierarchical": false,
-			"collections": ["posts"],
+			"collections": [
+				"posts"
+			],
 			"terms": [
 				{
-					"slug": "webdev",
-					"label": "Web Development"
+					"id": "term-rust",
+					"slug": "rust",
+					"label": "Rust",
+					"locale": "en"
 				},
 				{
-					"slug": "opinion",
-					"label": "Opinion"
+					"id": "term-raspberry-pi",
+					"slug": "raspberry-pi",
+					"label": "Raspberry Pi",
+					"locale": "en"
 				},
 				{
-					"slug": "tools",
-					"label": "Tools"
+					"id": "term-home-automation",
+					"slug": "home-automation",
+					"label": "Home Automation",
+					"locale": "en"
+				}
+			]
+		},
+		{
+			"id": "tax-tag-fr",
+			"name": "tag",
+			"label": "Étiquettes",
+			"labelSingular": "Étiquette",
+			"locale": "fr",
+			"translationOf": "tax-tag",
+			"terms": [
+				{
+					"id": "term-rust-fr",
+					"slug": "rust",
+					"label": "Rust",
+					"locale": "fr",
+					"translationOf": "term-rust"
 				},
 				{
-					"slug": "creativity",
-					"label": "Creativity"
+					"id": "term-raspberry-pi-fr",
+					"slug": "raspberry-pi",
+					"label": "Raspberry Pi",
+					"locale": "fr",
+					"translationOf": "term-raspberry-pi"
+				},
+				{
+					"id": "term-home-automation-fr",
+					"slug": "home-automation",
+					"label": "Domotique",
+					"locale": "fr",
+					"translationOf": "term-home-automation"
+				}
+			]
+		},
+		{
+			"id": "tax-tag-ja",
+			"name": "tag",
+			"label": "タグ",
+			"labelSingular": "タグ",
+			"locale": "ja",
+			"translationOf": "tax-tag",
+			"terms": [
+				{
+					"id": "term-rust-ja",
+					"slug": "rust",
+					"label": "Rust",
+					"locale": "ja",
+					"translationOf": "term-rust"
+				},
+				{
+					"id": "term-raspberry-pi-ja",
+					"slug": "raspberry-pi",
+					"label": "Raspberry Pi",
+					"locale": "ja",
+					"translationOf": "term-raspberry-pi"
+				},
+				{
+					"id": "term-home-automation-ja",
+					"slug": "home-automation",
+					"label": "ホームオートメーション",
+					"locale": "ja",
+					"translationOf": "term-home-automation"
 				}
 			]
 		}
 	],
 	"bylines": [
 		{
-			"id": "byline-editorial",
-			"slug": "emdash-editorial",
-			"displayName": "EmDash Editorial"
-		},
-		{
-			"id": "byline-guest",
-			"slug": "guest-contributor",
-			"displayName": "Guest Contributor",
-			"isGuest": true
+			"id": "byline-thibault",
+			"slug": "thibault-vieux",
+			"displayName": "Thibault Vieux",
+			"websiteUrl": "https://thibaultvieux.com"
 		}
 	],
 	"menus": [
 		{
+			"id": "menu-primary",
 			"name": "primary",
 			"label": "Primary Navigation",
+			"locale": "en",
 			"items": [
 				{
 					"type": "custom",
@@ -140,15 +250,63 @@
 				},
 				{
 					"type": "custom",
-					"label": "About",
-					"url": "/pages/about"
+					"label": "Posts",
+					"url": "/posts"
 				},
 				{
 					"type": "custom",
-					"label": "Posts",
-					"url": "/posts"
+					"label": "Portfolio",
+					"url": "https://thibaultvieux.com"
 				}
 			]
+		},
+		{
+			"id": "menu-primary-fr",
+			"name": "primary",
+			"label": "Navigation principale",
+			"locale": "fr",
+			"items": [
+				{
+					"type": "custom",
+					"label": "Accueil",
+					"url": "/fr"
+				},
+				{
+					"type": "custom",
+					"label": "Articles",
+					"url": "/fr/posts"
+				},
+				{
+					"type": "custom",
+					"label": "Portfolio",
+					"url": "https://thibaultvieux.com/fr"
+				}
+			],
+			"translationOf": "menu-primary"
+		},
+		{
+			"id": "menu-primary-ja",
+			"name": "primary",
+			"label": "メインナビゲーション",
+			"locale": "ja",
+			"items": [
+				{
+					"type": "custom",
+					"label": "ホーム",
+					"url": "/ja"
+				},
+				{
+					"type": "custom",
+					"label": "記事",
+					"url": "/ja/posts"
+				},
+				{
+					"type": "custom",
+					"label": "ポートフォリオ",
+					"url": "https://thibaultvieux.com/ja"
+				}
+			],
+			"translationOf": "menu-primary"
 		}
 	],
 	"widgetAreas": [
@@ -203,737 +361,3370 @@
 					"content": [
 						{
 							"_type": "block",
+							"_key": "k0",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "A blog about software, design, and the occasional stray thought.",
-									"_key": "k1"
+									"_key": "k1",
+									"text": "Notes by Thibault Vieux, a software engineer, on the things he builds: software, hardware and the occasional home automation hack.",
+									"marks": []
 								}
-							],
-							"_key": "k0"
+							]
 						}
 					]
-				}
-			]
-		}
-	],
-	"sections": [
-		{
-			"slug": "newsletter-signup",
-			"title": "Newsletter Signup",
-			"description": "A call-to-action block for newsletter subscriptions",
-			"keywords": ["newsletter", "subscribe", "email", "cta"],
-			"source": "theme",
-			"content": [
-				{
-					"_type": "block",
-					"style": "h3",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Stay in the loop",
-							"_key": "k1"
-						}
-					],
-					"_key": "k0"
-				},
-				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
-						{
-							"_type": "span",
-							"text": "Get notified when new posts are published. No spam, unsubscribe anytime.",
-							"_key": "k3"
-						}
-					],
-					"_key": "k2"
 				}
 			]
 		},
 		{
-			"slug": "about-author",
-			"title": "About the Author",
-			"description": "Brief author bio for use in posts or pages",
-			"keywords": ["author", "bio", "about"],
-			"source": "theme",
-			"content": [
+			"name": "sidebar-fr",
+			"label": "Barre latérale (français)",
+			"description": "Widget area displayed on single post pages (fr)",
+			"widgets": [
 				{
-					"_type": "block",
-					"style": "normal",
-					"children": [
+					"type": "component",
+					"componentId": "core:search",
+					"title": "Recherche"
+				},
+				{
+					"type": "component",
+					"componentId": "core:categories",
+					"title": "Catégories"
+				},
+				{
+					"type": "component",
+					"componentId": "core:tags",
+					"title": "Étiquettes"
+				},
+				{
+					"type": "component",
+					"componentId": "core:recent-posts",
+					"title": "Articles récents",
+					"props": {
+						"count": 5,
+						"showDate": true
+					}
+				},
+				{
+					"type": "component",
+					"componentId": "core:archives",
+					"title": "Archives",
+					"props": {
+						"type": "monthly",
+						"limit": 6
+					}
+				}
+			]
+		},
+		{
+			"name": "footer-fr",
+			"label": "Pied de page (français)",
+			"description": "Widget area displayed in the site footer (fr)",
+			"widgets": [
+				{
+					"type": "content",
+					"title": "À propos",
+					"content": [
 						{
-							"_type": "span",
-							"text": "A software developer who writes about building things on the web. Based somewhere with good coffee and reliable internet.",
-							"_key": "k1"
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1",
+									"text": "Les notes de Thibault Vieux, ingénieur logiciel, sur ce qu’il construit : logiciel, matériel et un peu de domotique maison.",
+									"marks": []
+								}
+							]
 						}
-					],
-					"_key": "k0"
+					]
+				}
+			]
+		},
+		{
+			"name": "sidebar-ja",
+			"label": "サイドバー（日本語）",
+			"description": "Widget area displayed on single post pages (ja)",
+			"widgets": [
+				{
+					"type": "component",
+					"componentId": "core:search",
+					"title": "検索"
+				},
+				{
+					"type": "component",
+					"componentId": "core:categories",
+					"title": "カテゴリー"
+				},
+				{
+					"type": "component",
+					"componentId": "core:tags",
+					"title": "タグ"
+				},
+				{
+					"type": "component",
+					"componentId": "core:recent-posts",
+					"title": "最近の記事",
+					"props": {
+						"count": 5,
+						"showDate": true
+					}
+				},
+				{
+					"type": "component",
+					"componentId": "core:archives",
+					"title": "アーカイブ",
+					"props": {
+						"type": "monthly",
+						"limit": 6
+					}
+				}
+			]
+		},
+		{
+			"name": "footer-ja",
+			"label": "フッター（日本語）",
+			"description": "Widget area displayed in the site footer (ja)",
+			"widgets": [
+				{
+					"type": "content",
+					"title": "このブログについて",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k0",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1",
+									"text": "ソフトウェアエンジニアのThibault Vieuxが、自分で作ったソフトウェアやハードウェア、ときどきホームオートメーションについて書いています。",
+									"marks": []
+								}
+							]
+						}
+					]
 				}
 			]
 		}
 	],
+	"sections": [],
 	"content": {
-		"pages": [
-			{
-				"id": "about",
-				"slug": "about",
-				"status": "published",
-				"data": {
-					"title": "About",
-					"content": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "A place for writing about software, design, and the occasional stray thought. No posting schedule, no newsletter funnel. Just things I wanted to write down.",
-									"_key": "k1"
-								}
-							],
-							"_key": "k0"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Built with Astro and EmDash. The source is open if you want to see how it works.",
-									"_key": "k3"
-								}
-							],
-							"_key": "k2"
-						}
-					]
-				}
-			}
-		],
 		"posts": [
 			{
-				"id": "post-1",
-				"slug": "building-for-the-long-term",
+				"id": "post-gpio",
+				"slug": "home-automation-with-raspberry-pi",
+				"locale": "en",
 				"status": "published",
 				"data": {
-					"title": "Building for the Long Term",
-					"excerpt": "The frameworks will change. The databases will change. What survives is the clarity of your thinking.",
+					"title": "Home Automation with Raspberry Pi",
+					"excerpt": "From a family hack to a real-time Rust system",
 					"featured_image": {
 						"$media": {
-							"url": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=1200&h=800&fit=crop",
-							"alt": "Code on a monitor in a dark room",
-							"filename": "building-long-term.jpg"
+							"file": "assets/home-automation-cover.webp",
+							"alt": "Remote GPIO card"
 						}
 					},
 					"content": [
 						{
 							"_type": "block",
+							"_key": "k002",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Every few years the industry collectively decides that everything we've been doing is wrong and there's a better way. New frameworks, new paradigms, new build tools. The churn is relentless, and if you're not careful, you spend more time migrating than building.",
-									"_key": "k1"
+									"_key": "k001",
+									"text": "It all started with a project by my father, an electrician with a knack for tinkering. He figured out how to extend the functionalities of our Somfy motorized roller shutters despite the fact that there's no official API and the radio signal being protected.",
+									"marks": []
 								}
-							],
-							"_key": "k0"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "k006",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "I've been writing software long enough to have seen several of these cycles. jQuery to Backbone to Angular to React to whatever comes next. Each transition felt urgent at the time. Looking back, the things that actually mattered were rarely about the framework.",
-									"_key": "k3"
+									"_key": "k003",
+									"text": "His solution? Open the remote, solder a few wires directly onto the printed circuit board, and connect them to a ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k004",
+									"text": "Raspberry Pi",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k005",
+									"text": " — a tiny credit-card-sized computer.",
+									"marks": []
 								}
-							],
-							"_key": "k2"
+							]
+						},
+						{
+							"_type": "gallery",
+							"_key": "k007",
+							"columns": 2,
+							"images": [
+								{
+									"_type": "image",
+									"_key": "k008",
+									"asset": {
+										"$media": {
+											"file": "assets/somfy.webp",
+											"alt": "Somfy remote"
+										}
+									},
+									"alt": "Somfy remote"
+								},
+								{
+									"_type": "image",
+									"_key": "k009",
+									"asset": {
+										"$media": {
+											"file": "assets/raspberry-pi.webp",
+											"alt": "Raspberry Pi"
+										}
+									},
+									"alt": "Raspberry Pi"
+								}
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "k011",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k010",
+									"text": "The system worked: a small Python server, a basic interface, and I could open or close my blinds from a browser. Even though the user interface wasn’t very pleasant, I was fascinated by how the code communicated directly with the hardware. That was the moment for me to dive into the code and see how far I could push the idea.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k013",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k012",
+									"text": "Imagine controlling your blinds from anywhere, ensuring your shutters are closed when you're away, or having them automatically open at sunrise based on the weather.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k015",
 							"style": "h2",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "What survives",
-									"_key": "k5"
+									"_key": "k014",
+									"text": "How It's Wired",
+									"marks": []
 								}
-							],
-							"_key": "k4"
+							]
+						},
+						{
+							"_type": "code",
+							"_key": "k016",
+							"language": "text",
+							"code": "[ Somfy Remote ]\n   ↑ LEDs (L1..L4)\n   ↓ Buttons (UP, STOP, DOWN, SELECT)\n        │\n        ├──> Wires soldered to PCB\n        │\n[ Raspberry Pi ]\n   ↔ GPIO (Inputs/Outputs)\n   ↔ Rust Server\n   ↔ Web UI (PC / Mobile)"
 						},
 						{
 							"_type": "block",
+							"_key": "k018",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Clean data models survive. Clear boundaries between systems survive. Good naming survives. The decision to keep things simple when you could have made them clever - that definitely survives.",
-									"_key": "k7"
+									"_key": "k017",
+									"text": "The Raspberry Pi \"presses\" the remote's buttons and \"reads\" which LEDs are lit to know which blind is selected.",
+									"marks": []
 								}
-							],
-							"_key": "k6"
+							]
 						},
 						{
 							"_type": "block",
-							"style": "normal",
+							"_key": "k020",
+							"style": "h2",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "What doesn't survive is code that was written to impress, abstractions built for problems that never materialized, and architectures designed around a framework's opinions rather than the domain's reality.",
-									"_key": "k9"
+									"_key": "k019",
+									"text": "From Python to Rust: Many Iterations",
+									"marks": []
 								}
-							],
-							"_key": "k8"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "k022",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "The best code I've written is boring. It reads like prose, does one thing well, and doesn't require a PhD in category theory to understand. The worst code I've written was technically impressive at the time.",
-									"_key": "k11"
+									"_key": "k021",
+									"text": "Command-line interface — simple but not user-friendly",
+									"marks": []
 								}
 							],
-							"_key": "k10"
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k024",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k023",
+									"text": "Firebase + Python — cloud-synced state",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k026",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k025",
+									"text": "Pusher (WebSocket) — real-time updates",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k028",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k027",
+									"text": "Mobile apps — Flutter, Android Compose, SwiftUI",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k030",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k029",
+									"text": "Modern web UI — Next.js and PWA for desktop access",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k034",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k031",
+									"text": "Each version taught me something new, but I wanted something ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k032",
+									"text": "fast, reliable, and 100% local",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k033",
+									"text": ".",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k036",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k035",
+									"text": "The Final Version",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k048",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k037",
+									"text": "Rust",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k038",
+									"text": " · ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k039",
+									"text": "Axum",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k040",
+									"text": " · ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k041",
+									"text": "Preact",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k042",
+									"text": " · ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k043",
+									"text": "Vite",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k044",
+									"text": " · ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k045",
+									"text": "Tailwind",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k046",
+									"text": " · ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k047",
+									"text": "WebSocket",
+									"marks": [
+										"code"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k051",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k049",
+									"text": "Rust server",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k050",
+									"text": " (Axum) controlling Raspberry Pi GPIO",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k054",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k052",
+									"text": "Preact web app",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k053",
+									"text": " (Vite + Tailwind) with a tactile remote-like UI",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k057",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k055",
+									"text": "WebSocket communication",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k056",
+									"text": " for instant updates across all devices",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k062",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k059",
+									"href": "https://github.com/melkir/remote-gpio",
+									"blank": true
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k058",
+									"text": "For more details, check out the ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k060",
+									"text": "GitHub repository",
+									"marks": [
+										"k059"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k061",
+									"text": ".",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k064",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k063",
+									"text": "The Interface",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "k065",
+							"asset": {
+								"$media": {
+									"file": "assets/remote.webp",
+									"alt": "Remote GPIO UI"
+								}
+							},
+							"alt": "Remote GPIO UI"
+						},
+						{
+							"_type": "block",
+							"_key": "k068",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k066",
+									"text": "Top indicator",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k067",
+									"text": ": WebSocket connection status (green = connected, red = disconnected, blue = connecting)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k071",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k069",
+									"text": "Up",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k070",
+									"text": ": Raise the selected blind",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k074",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k072",
+									"text": "Pause",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k073",
+									"text": ": Stop moving the selected blind",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k077",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k075",
+									"text": "Down",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k076",
+									"text": ": Lower the selected blind",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k080",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k078",
+									"text": "LED row",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k079",
+									"text": ": Shows which blind is selected (L1 → L4) or ALL",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k083",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k081",
+									"text": "Select button",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k082",
+									"text": ":",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k086",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k084",
+									"text": "Short press",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k085",
+									"text": ": Cycle through L1 → L2 → L3 → L4 → ALL → L1 etc.",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 2
+						},
+						{
+							"_type": "block",
+							"_key": "k089",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k087",
+									"text": "Long press",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k088",
+									"text": ": Select ALL directly",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 2
+						},
+						{
+							"_type": "block",
+							"_key": "k092",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k090",
+									"text": "Click a LED",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k091",
+									"text": ": Jump directly to that blind",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 2
+						},
+						{
+							"_type": "block",
+							"_key": "k095",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k093",
+									"href": "https://github.com/user-attachments/assets/4dbb72bf-5b67-4a23-8322-f3749d19901c",
+									"blank": true
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k094",
+									"text": "Watch a demo video of the interface",
+									"marks": [
+										"k093"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k098",
+							"style": "blockquote",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k096",
+									"text": "Fun fact:",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k097",
+									"text": " Opening this page on multiple devices shows that everything is perfectly synchronized in real time since we're all using the same virtual remote.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k100",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k099",
+									"text": "Code: Pressing a Button",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "code",
+							"_key": "k101",
+							"language": "rust",
+							"code": "pub enum Output { Select = 6, Down = 13, Stop = 19, Up = 26 }\n\npub fn trigger_output(output: Output) -> Result<()> {\n    let offset = output as u32;\n    let req = Request::builder()\n        .on_chip(\"/dev/gpiochip0\")\n        .with_line(offset)\n        .as_output(Value::Active)\n        .as_active_low()\n        .request()?;\n    thread::sleep(Duration::from_millis(60)); // press for 60ms\n    req.set_lone_value(Value::Inactive)?;\n    Ok(())\n}"
+						},
+						{
+							"_type": "block",
+							"_key": "k103",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k102",
+									"text": "Press this button for 60 milliseconds, then release it.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k105",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k104",
+									"text": "Detecting the \"ALL\" Mode",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k107",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k106",
+									"text": "On a Somfy remote, the ALL mode doesn't show as a single LED — instead, all LEDs blink rapidly. To detect this, I watch for multiple quick changes on the LED inputs within a short time window.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "code",
+							"_key": "k108",
+							"language": "rust",
+							"code": "pub async fn watch_inputs() -> Result<Input> {\n    let offsets = [\n        Input::L1 as u32,\n        Input::L2 as u32,\n        Input::L3 as u32,\n        Input::L4 as u32,\n    ];\n\n    let req = Request::builder()\n        .on_chip(\"/dev/gpiochip0\")\n        .with_lines(&offsets)\n        .as_input()\n        .with_edge_detection(EdgeDetection::BothEdges)\n        .request()\n        .context(\"Failed to request GPIO lines\")?;\n\n    let mut events = AsyncRequest::new(req).edge_events();\n    let deadline = Instant::now() + Duration::from_millis(300);\n    let mut last_event = None;\n    let mut event_count = 0;\n\n    // 16 = 4 inputs × 2 edges × 2 transitions\n    const ALL_EVENTS_THRESHOLD: u32 = 16;\n\n    while event_count < ALL_EVENTS_THRESHOLD {\n        match timeout_at(deadline, events.next()).await {\n            Ok(Some(Ok(event))) => {\n                last_event = Some(event.offset);\n                event_count += 1;\n            }\n            Ok(Some(Err(err))) => return Err(err).context(\"GPIO edge event\"),\n            _ => break,\n        }\n    }\n\n    if event_count < ALL_EVENTS_THRESHOLD {\n        Input::try_from(last_event.unwrap())\n    } else {\n        Ok(Input::ALL)\n    }\n}"
+						},
+						{
+							"_type": "block",
+							"_key": "k110",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k109",
+									"text": "Watch the LEDs for 300ms. If there are many rapid changes, it's ALL mode. Otherwise, take the last LED lit as the current selection.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k112",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k111",
+									"text": "Security",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k117",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k114",
+									"href": "https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/",
+									"blank": true
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k113",
+									"text": "Since I can control my blinds from outside my home, I use ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k115",
+									"text": "Cloudflare Tunnel",
+									"marks": [
+										"k114"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k116",
+									"text": " to access the interface without exposing my network to the public.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "k118",
+							"asset": {
+								"$media": {
+									"file": "assets/handshake.webp",
+									"alt": "Cloudflare Tunnel handshake diagram"
+								}
+							},
+							"alt": "Cloudflare Tunnel handshake diagram"
+						},
+						{
+							"_type": "block",
+							"_key": "k120",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k119",
+									"text": "No unexpected \"who just played with my blinds?\" moments.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k122",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k121",
+									"text": "Why This Project Matters",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k126",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k123",
+									"text": "Shows my ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k124",
+									"text": "curiosity",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k125",
+									"text": ": I explored multiple tech stacks before finding the right fit",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k130",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k127",
+									"text": "Proves my ability to ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k128",
+									"text": "work with real hardware",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k129",
+									"text": " and understand its constraints",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k134",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k131",
+									"text": "Demonstrates ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k132",
+									"text": "technical rigor",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k133",
+									"text": ": clean, reactive, secure, and maintainable code",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k136",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k135",
+									"text": "And, of course… it lets me open my blinds from bed, which is a luxury I fully enjoy.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k138",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k137",
+									"text": "Next Steps",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k140",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k139",
+									"text": "Maybe connect the system to the weather or a smart alarm, so my blinds open automatically at sunrise… but only if I'm not planning to sleep in.",
+									"marks": []
+								}
+							]
 						}
 					]
 				},
 				"bylines": [
 					{
-						"byline": "byline-editorial"
-					},
-					{
-						"byline": "byline-guest",
-						"roleLabel": "Guest essay"
+						"byline": "byline-thibault"
 					}
 				],
 				"taxonomies": {
-					"category": ["development"],
-					"tag": ["opinion"]
+					"category": [
+						"projects"
+					],
+					"tag": [
+						"rust",
+						"raspberry-pi",
+						"home-automation"
+					]
 				}
 			},
 			{
-				"id": "post-2",
-				"slug": "the-case-for-static",
+				"id": "post-gpio-fr",
+				"slug": "home-automation-with-raspberry-pi",
+				"locale": "fr",
 				"status": "published",
 				"data": {
-					"title": "The Case for Static",
-					"excerpt": "Static sites aren't a step backwards. They're what you get when you take performance and simplicity seriously.",
+					"title": "Automatisation domestique avec Raspberry Pi",
+					"excerpt": "D'un bricolage familial à un système Rust en temps réel",
 					"featured_image": {
 						"$media": {
-							"url": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&h=800&fit=crop",
-							"alt": "Laptop and coffee on a wooden table",
-							"filename": "case-for-static.jpg"
+							"file": "assets/home-automation-cover.webp",
+							"alt": "Carte Remote GPIO"
 						}
 					},
 					"content": [
 						{
 							"_type": "block",
+							"_key": "k002",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "There's a certain irony in the fact that the web started static, went dynamic, and is now swinging back toward static again. But the static sites of today aren't the hand-coded HTML pages of 1998. They're generated, optimized, and deployed to edge networks that serve them in milliseconds.",
-									"_key": "k1"
+									"_key": "k001",
+									"text": "Tout a commencé avec un projet de mon père, un électricien passionné de bricolage. Il a trouvé comment étendre les fonctionnalités de nos volets roulants motorisés Somfy, malgré l'absence d'API officielle et la protection du signal radio.",
+									"marks": []
 								}
-							],
-							"_key": "k0"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "k006",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "The pitch for server-rendered everything was compelling: dynamic content, personalization, real-time data. But most sites don't need most of that most of the time. A blog post doesn't need to be rendered on every request. A product page doesn't change every second.",
-									"_key": "k3"
+									"_key": "k003",
+									"text": "Sa solution ? Ouvrir la télécommande, souder quelques fils directement sur le circuit imprimé, et les connecter à un ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k004",
+									"text": "Raspberry Pi",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k005",
+									"text": " — un petit ordinateur de la taille d'une carte de crédit.",
+									"marks": []
 								}
-							],
-							"_key": "k2"
+							]
+						},
+						{
+							"_type": "gallery",
+							"_key": "k007",
+							"columns": 2,
+							"images": [
+								{
+									"_type": "image",
+									"_key": "k008",
+									"asset": {
+										"$media": {
+											"file": "assets/somfy.webp",
+											"alt": "Télécommande Somfy"
+										}
+									},
+									"alt": "Télécommande Somfy"
+								},
+								{
+									"_type": "image",
+									"_key": "k009",
+									"asset": {
+										"$media": {
+											"file": "assets/raspberry-pi.webp",
+											"alt": "Raspberry Pi"
+										}
+									},
+									"alt": "Raspberry Pi"
+								}
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "k011",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k010",
+									"text": "Le système fonctionnait : un petit serveur Python, une interface basique, permettant de contrôler les volets depuis un navigateur. Même si l'interface utilisateur n'était pas très agréable, j'étais intrigué par la façon dont le code communiquait directement avec le matériel. C'était le moment pour moi de plonger dans le code et de voir jusqu'où je pouvais pousser l'idée.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k013",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k012",
+									"text": "Imaginez contrôler vos volets de n'importe où, vous assurer qu'ils sont fermés lorsque vous êtes absent, ou les faire s'ouvrir automatiquement au lever du soleil en fonction de la météo.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k015",
 							"style": "h2",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "The performance argument",
-									"_key": "k5"
+									"_key": "k014",
+									"text": "Le câblage expliqué",
+									"marks": []
 								}
-							],
-							"_key": "k4"
+							]
+						},
+						{
+							"_type": "code",
+							"_key": "k016",
+							"language": "text",
+							"code": "[ Somfy Remote ]\n   ↑ LEDs (L1..L4)\n   ↓ Buttons (UP, STOP, DOWN, SELECT)\n        │\n        ├──> Wires soldered to PCB\n        │\n[ Raspberry Pi ]\n   ↔ GPIO (Inputs/Outputs)\n   ↔ Rust Server\n   ↔ Web UI (PC / Mobile)"
 						},
 						{
 							"_type": "block",
+							"_key": "k018",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "A static file served from a CDN is as fast as the web gets. No cold starts, no database queries, no server-side rendering overhead. The Time to First Byte is essentially the network latency to your nearest edge node. You can't beat physics.",
-									"_key": "k7"
+									"_key": "k017",
+									"text": "Le Raspberry Pi simule une pression sur les boutons de la télécommande et détecte les LED allumées pour identifier le volet sélectionné.",
+									"marks": []
 								}
-							],
-							"_key": "k6"
+							]
 						},
 						{
 							"_type": "block",
-							"style": "normal",
+							"_key": "k020",
+							"style": "h2",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "And when you do need dynamic behavior, you can add it surgically. An island of interactivity in a sea of static HTML. The best of both worlds, without paying the cost of either at all times.",
-									"_key": "k9"
+									"_key": "k019",
+									"text": "De Python à Rust : De nombreuses itérations",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k022",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k021",
+									"text": "Interface en ligne de commande — simple mais peu conviviale",
+									"marks": []
 								}
 							],
-							"_key": "k8"
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k024",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k023",
+									"text": "Firebase + Python — état synchronisé dans le cloud",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k026",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k025",
+									"text": "Pusher (WebSocket) — mises à jour en temps réel",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k028",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k027",
+									"text": "Applications mobiles — Flutter, Android Compose, SwiftUI",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k030",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k029",
+									"text": "Interface web moderne — Next.js et PWA pour un accès sur ordinateur",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k034",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k031",
+									"text": "Chaque version m'a appris quelque chose de nouveau, mais je voulais quelque chose de ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k032",
+									"text": "rapide, fiable et 100 % local",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k033",
+									"text": ".",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k036",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k035",
+									"text": "La version finale",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k048",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k037",
+									"text": "Rust",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k038",
+									"text": " · ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k039",
+									"text": "Axum",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k040",
+									"text": " · ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k041",
+									"text": "Preact",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k042",
+									"text": " · ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k043",
+									"text": "Vite",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k044",
+									"text": " · ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k045",
+									"text": "Tailwind",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k046",
+									"text": " · ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k047",
+									"text": "WebSocket",
+									"marks": [
+										"code"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k051",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k049",
+									"text": "Serveur Rust",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k050",
+									"text": " (Axum) contrôlant les GPIO du Raspberry Pi",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k054",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k052",
+									"text": "Application web Preact",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k053",
+									"text": " (Vite + Tailwind) avec une interface tactile semblable à une télécommande",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k057",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k055",
+									"text": "Communication WebSocket",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k056",
+									"text": " pour des mises à jour instantanées sur tous les appareils",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k062",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k059",
+									"href": "https://github.com/melkir/remote-gpio",
+									"blank": true
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k058",
+									"text": "Pour plus de détails, consultez le ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k060",
+									"text": "répertoire GitHub",
+									"marks": [
+										"k059"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k061",
+									"text": ".",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k064",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k063",
+									"text": "L'interface",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "k065",
+							"asset": {
+								"$media": {
+									"file": "assets/remote.webp",
+									"alt": "Interface de Remote GPIO"
+								}
+							},
+							"alt": "Interface de Remote GPIO"
+						},
+						{
+							"_type": "block",
+							"_key": "k068",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k066",
+									"text": "Indicateur supérieur",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k067",
+									"text": " : État de la connexion WebSocket (vert = connecté, rouge = déconnecté, bleu = en cours de connexion)",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k071",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k069",
+									"text": "Haut",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k070",
+									"text": " : Relevez le volet sélectionné",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k074",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k072",
+									"text": "Pause",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k073",
+									"text": " : Arrêtez le mouvement du volet sélectionné",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k077",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k075",
+									"text": "Bas",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k076",
+									"text": " : Abaissez le volet sélectionné",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k080",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k078",
+									"text": "Ligne de LED",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k079",
+									"text": " : Indique quel volet est sélectionné (L1 → L4) ou TOUS",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k083",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k081",
+									"text": "Bouton de sélection",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k082",
+									"text": " :",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k086",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k084",
+									"text": "Appui court",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k085",
+									"text": " : Parcourez les options L1 → L2 → L3 → L4 → TOUS → L1, etc.",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 2
+						},
+						{
+							"_type": "block",
+							"_key": "k089",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k087",
+									"text": "Appui long",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k088",
+									"text": " : Sélectionnez directement TOUS les volets",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 2
+						},
+						{
+							"_type": "block",
+							"_key": "k092",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k090",
+									"text": "Cliquez sur une LED",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k091",
+									"text": " : Accédez directement au volet correspondant",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 2
+						},
+						{
+							"_type": "block",
+							"_key": "k095",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k093",
+									"href": "https://github.com/user-attachments/assets/4dbb72bf-5b67-4a23-8322-f3749d19901c",
+									"blank": true
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k094",
+									"text": "Regardez une vidéo de démonstration de l'interface",
+									"marks": [
+										"k093"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k098",
+							"style": "blockquote",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k096",
+									"text": "Petite anecdote :",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k097",
+									"text": " Ouvrir cette page sur plusieurs appareils révèle une synchronisation parfaite en temps réel, car nous utilisons tous la même télécommande virtuelle.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k100",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k099",
+									"text": "Code : Appuyer sur un bouton",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "code",
+							"_key": "k101",
+							"language": "rust",
+							"code": "pub enum Output { Select = 6, Down = 13, Stop = 19, Up = 26 }\n\npub fn trigger_output(output: Output) -> Result<()> {\n    let offset = output as u32;\n    let req = Request::builder()\n        .on_chip(\"/dev/gpiochip0\")\n        .with_line(offset)\n        .as_output(Value::Active)\n        .as_active_low()\n        .request()?;\n    thread::sleep(Duration::from_millis(60)); // press for 60ms\n    req.set_lone_value(Value::Inactive)?;\n    Ok(())\n}"
+						},
+						{
+							"_type": "block",
+							"_key": "k103",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k102",
+									"text": "Appuyez sur ce bouton pendant 60 millisecondes, puis relâchez-le.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k105",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k104",
+									"text": "Détection du mode \"TOUS\"",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k107",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k106",
+									"text": "Sur une télécommande Somfy, le mode TOUS n'est pas indiqué par une seule LED — à la place, toutes les LED clignotent rapidement. Pour détecter cela, je surveille plusieurs changements rapides sur les entrées LED dans une courte fenêtre de temps.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "code",
+							"_key": "k108",
+							"language": "rust",
+							"code": "pub async fn watch_inputs() -> Result<Input> {\n    let offsets = [\n        Input::L1 as u32,\n        Input::L2 as u32,\n        Input::L3 as u32,\n        Input::L4 as u32,\n    ];\n\n    let req = Request::builder()\n        .on_chip(\"/dev/gpiochip0\")\n        .with_lines(&offsets)\n        .as_input()\n        .with_edge_detection(EdgeDetection::BothEdges)\n        .request()\n        .context(\"Failed to request GPIO lines\")?;\n\n    let mut events = AsyncRequest::new(req).edge_events();\n    let deadline = Instant::now() + Duration::from_millis(300);\n    let mut last_event = None;\n    let mut event_count = 0;\n\n    // 16 = 4 inputs × 2 edges × 2 transitions\n    const ALL_EVENTS_THRESHOLD: u32 = 16;\n\n    while event_count < ALL_EVENTS_THRESHOLD {\n        match timeout_at(deadline, events.next()).await {\n            Ok(Some(Ok(event))) => {\n                last_event = Some(event.offset);\n                event_count += 1;\n            }\n            Ok(Some(Err(err))) => return Err(err).context(\"GPIO edge event\"),\n            _ => break,\n        }\n    }\n\n    if event_count < ALL_EVENTS_THRESHOLD {\n        Input::try_from(last_event.unwrap())\n    } else {\n        Ok(Input::ALL)\n    }\n}"
+						},
+						{
+							"_type": "block",
+							"_key": "k110",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k109",
+									"text": "Surveillez les LED pendant 300 ms. S'il y a de nombreux changements rapides, c'est le mode TOUS. Autrement, on utilise la dernière LED allumée comme sélection actuelle.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k112",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k111",
+									"text": "Sécurité",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k117",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k114",
+									"href": "https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/",
+									"blank": true
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k113",
+									"text": "Comme je peux contrôler mes volets depuis l'extérieur de chez moi, j'utilise ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k115",
+									"text": "Cloudflare Tunnel",
+									"marks": [
+										"k114"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k116",
+									"text": " pour accéder à l'interface sans exposer mon réseau au public.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "k118",
+							"asset": {
+								"$media": {
+									"file": "assets/handshake.webp",
+									"alt": "Schéma de la poignée de main Cloudflare Tunnel"
+								}
+							},
+							"alt": "Schéma de la poignée de main Cloudflare Tunnel"
+						},
+						{
+							"_type": "block",
+							"_key": "k120",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k119",
+									"text": "Pas de surprises du type « qui vient de jouer avec mes volets ? ».",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k122",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k121",
+									"text": "Pourquoi ce projet est important",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k126",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k123",
+									"text": "Il montre ma ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k124",
+									"text": "curiosité",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k125",
+									"text": " : j'ai exploré plusieurs stacks technologiques avant de trouver la solution idéale",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k130",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k127",
+									"text": "Il prouve ma capacité à ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k128",
+									"text": "travailler avec du matériel réel",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k129",
+									"text": " et à comprendre ses contraintes",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k134",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k131",
+									"text": "Il démontre ma ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k132",
+									"text": "rigueur technique",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k133",
+									"text": " : un code propre, réactif, sécurisé et maintenable",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k136",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k135",
+									"text": "Et bien sûr… cela me permet d'ouvrir mes volets depuis mon lit, un luxe que j'apprécie pleinement.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k138",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k137",
+									"text": "Prochaines étapes",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k140",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k139",
+									"text": "Peut-être connecter le système à la météo ou à une alarme intelligente, pour que mes volets s'ouvrent automatiquement au lever du soleil… mais seulement si je ne prévois pas de faire la grasse matinée.",
+									"marks": []
+								}
+							]
 						}
 					]
 				},
 				"bylines": [
 					{
-						"byline": "byline-editorial"
+						"byline": "byline-thibault"
 					}
 				],
-				"taxonomies": {
-					"category": ["development"],
-					"tag": ["webdev", "opinion"]
-				}
+				"translationOf": "post-gpio"
 			},
 			{
-				"id": "post-3",
-				"slug": "learning-in-public",
+				"id": "post-gpio-ja",
+				"slug": "home-automation-with-raspberry-pi",
+				"locale": "ja",
 				"status": "published",
 				"data": {
-					"title": "Learning in Public",
-					"excerpt": "Writing about what you're learning is the fastest way to find out what you don't actually understand.",
+					"title": "Raspberry Piを使ったホームオートメーション",
+					"excerpt": "家族のDIYプロジェクトからリアルタイムRustシステムへ",
 					"featured_image": {
 						"$media": {
-							"url": "https://images.unsplash.com/photo-1432821596592-e2c18b78144f?w=1200&h=800&fit=crop",
-							"alt": "Notebook and pen on a desk",
-							"filename": "learning-in-public.jpg"
+							"file": "assets/home-automation-cover.webp",
+							"alt": "Remote GPIOのカード"
 						}
 					},
 					"content": [
 						{
 							"_type": "block",
+							"_key": "k002",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "I started writing about things I was learning not because I had anything original to say, but because I kept forgetting what I'd figured out. The blog posts were notes to my future self, published publicly more out of laziness than courage.",
-									"_key": "k1"
+									"_key": "k001",
+									"text": "すべては、電気技師である父のプロジェクトから始まりました。彼は、公式APIがなく、無線信号が保護されているにもかかわらず、Somfyの電動ローラーシャッターの機能を拡張する方法を見つけました。",
+									"marks": []
 								}
-							],
-							"_key": "k0"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "k006",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "What I didn't expect was how much the writing itself would accelerate the learning. There's a particular kind of clarity that comes from trying to explain something to someone else. The gaps in your understanding, which you can happily ignore when the knowledge lives only in your head, become painfully obvious when you try to put it into sentences.",
-									"_key": "k3"
+									"_key": "k003",
+									"text": "彼の解決策は？リモコンを開き、いくつかのワイヤーをプリント基板に直接はんだ付けし、それらを",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k004",
+									"text": "Raspberry Pi",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k005",
+									"text": "（クレジットカードサイズの小型コンピュータ）に接続することでした。",
+									"marks": []
 								}
-							],
-							"_key": "k2"
+							]
+						},
+						{
+							"_type": "gallery",
+							"_key": "k007",
+							"columns": 2,
+							"images": [
+								{
+									"_type": "image",
+									"_key": "k008",
+									"asset": {
+										"$media": {
+											"file": "assets/somfy.webp",
+											"alt": "Somfyのリモコン"
+										}
+									},
+									"alt": "Somfyのリモコン"
+								},
+								{
+									"_type": "image",
+									"_key": "k009",
+									"asset": {
+										"$media": {
+											"file": "assets/raspberry-pi.webp",
+											"alt": "Raspberry Pi"
+										}
+									},
+									"alt": "Raspberry Pi"
+								}
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "k011",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k010",
+									"text": "システムは動作していました。軽量な Python サーバーとシンプルなインターフェースで、ブラウザからブラインドを操作できるようになっていました。ユーザーインターフェースはあまり快適ではなかったものの、コードがハードウェアと直接やり取りする仕組みに魅了されました。その時が、私にとってコードに没頭し、このアイデアをどこまで発展させられるか試す瞬間でした。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k013",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k012",
+									"text": "どこにいてもブラインドを操作できることを想像してみてください。外出中にシャッターが閉まっていることを確認したり、天気に応じて日の出とともに自動的に開くように設定することも可能です。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k015",
 							"style": "h2",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "The fear of being wrong",
-									"_key": "k5"
+									"_key": "k014",
+									"text": "配線の仕組み",
+									"marks": []
 								}
-							],
-							"_key": "k4"
+							]
+						},
+						{
+							"_type": "code",
+							"_key": "k016",
+							"language": "text",
+							"code": "[ Somfy Remote ]\n   ↑ LEDs (L1..L4)\n   ↓ Buttons (UP, STOP, DOWN, SELECT)\n        │\n        ├──> Wires soldered to PCB\n        │\n[ Raspberry Pi ]\n   ↔ GPIO (Inputs/Outputs)\n   ↔ Rust Server\n   ↔ Web UI (PC / Mobile)"
 						},
 						{
 							"_type": "block",
+							"_key": "k018",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "The biggest barrier isn't time or writing skill. It's the fear of publishing something that turns out to be wrong. But here's the thing: being wrong publicly is one of the most efficient ways to learn. Someone will correct you, often kindly, and you'll remember that correction forever.",
-									"_key": "k7"
+									"_key": "k017",
+									"text": "Raspberry Piはリモコンのボタンを物理的に「押し」、点灯しているLEDを「読み取る」ことで、選択されたブラインドを特定します。",
+									"marks": []
 								}
-							],
-							"_key": "k6"
+							]
 						},
 						{
 							"_type": "block",
-							"style": "normal",
+							"_key": "k020",
+							"style": "h2",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "The posts that helped me most weren't written by experts. They were written by people one step ahead of me on the same path, in language that hadn't yet been polished into abstraction. There's a place for that kind of writing, and it's more valuable than most people realize.",
-									"_key": "k9"
+									"_key": "k019",
+									"text": "PythonからRustへ：多くの反復",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k022",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k021",
+									"text": "コマンドラインインターフェース — シンプルだが使いやすくない",
+									"marks": []
 								}
 							],
-							"_key": "k8"
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k024",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k023",
+									"text": "Firebase + Python — クラウド同期状態",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k026",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k025",
+									"text": "Pusher（WebSocket）— リアルタイム更新",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k028",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k027",
+									"text": "モバイルアプリ — Flutter、Android Compose、SwiftUI",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k030",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k029",
+									"text": "モダンなウェブUI — Next.jsとPWAでデスクトップアクセスを提供",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k034",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k031",
+									"text": "各バージョンから新しいことを学びましたが、私は",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k032",
+									"text": "高速で信頼性が高く、100％ローカル",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k033",
+									"text": "なものを求めていました。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k036",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k035",
+									"text": "最終バージョン",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k048",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k037",
+									"text": "Rust",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k038",
+									"text": " · ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k039",
+									"text": "Axum",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k040",
+									"text": " · ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k041",
+									"text": "Preact",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k042",
+									"text": " · ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k043",
+									"text": "Vite",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k044",
+									"text": " · ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k045",
+									"text": "Tailwind",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k046",
+									"text": " · ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k047",
+									"text": "WebSocket",
+									"marks": [
+										"code"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k051",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k049",
+									"text": "Rustサーバー",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k050",
+									"text": "（Axum）でRaspberry Pi GPIOを制御",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k054",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k052",
+									"text": "Preactウェブアプリ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k053",
+									"text": "（Vite + Tailwind）を使用したリモコンのような触覚的UI",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k057",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k055",
+									"text": "WebSocket通信",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k056",
+									"text": "で全デバイスに即時更新を提供",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k062",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k059",
+									"href": "https://github.com/melkir/remote-gpio",
+									"blank": true
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k058",
+									"text": "詳細については、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k060",
+									"text": "GitHubリポジトリ",
+									"marks": [
+										"k059"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k061",
+									"text": "をご覧ください。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k064",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k063",
+									"text": "インターフェース",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "k065",
+							"asset": {
+								"$media": {
+									"file": "assets/remote.webp",
+									"alt": "Remote GPIOのインターフェース"
+								}
+							},
+							"alt": "Remote GPIOのインターフェース"
+						},
+						{
+							"_type": "block",
+							"_key": "k068",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k066",
+									"text": "上部インジケーター",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k067",
+									"text": "：WebSocket接続ステータス（緑 = 接続済み、赤 = 切断、青 = 接続中）",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k071",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k069",
+									"text": "上",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k070",
+									"text": "：選択したブラインドを上げます",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k074",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k072",
+									"text": "一時停止",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k073",
+									"text": "：選択したブラインドの動きを止めます",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k077",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k075",
+									"text": "下",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k076",
+									"text": "：選択したブラインドを下げます",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k080",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k078",
+									"text": "LED行",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k079",
+									"text": "：選択されているブラインド（L1 → L4）またはすべてを表示します",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k083",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k081",
+									"text": "選択ボタン",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k082",
+									"text": "：",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k086",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k084",
+									"text": "短押し",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k085",
+									"text": "：L1 → L2 → L3 → L4 → すべて → L1などを循環します",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 2
+						},
+						{
+							"_type": "block",
+							"_key": "k089",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k087",
+									"text": "長押し",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k088",
+									"text": "：すべてを直接選択します",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 2
+						},
+						{
+							"_type": "block",
+							"_key": "k092",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k090",
+									"text": "LEDをクリック",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k091",
+									"text": "：そのブラインドに直接移動します",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 2
+						},
+						{
+							"_type": "block",
+							"_key": "k095",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k093",
+									"href": "https://github.com/user-attachments/assets/4dbb72bf-5b67-4a23-8322-f3749d19901c",
+									"blank": true
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k094",
+									"text": "インターフェースのデモ動画を見る",
+									"marks": [
+										"k093"
+									]
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k098",
+							"style": "blockquote",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k096",
+									"text": "豆知識：",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k097",
+									"text": "このページを複数のデバイスで開くと、同じ仮想リモコンを使用しているため、すべてがリアルタイムで完全に同期していることが確認できます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k100",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k099",
+									"text": "コード：ボタンを押す",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "code",
+							"_key": "k101",
+							"language": "rust",
+							"code": "pub enum Output { Select = 6, Down = 13, Stop = 19, Up = 26 }\n\npub fn trigger_output(output: Output) -> Result<()> {\n    let offset = output as u32;\n    let req = Request::builder()\n        .on_chip(\"/dev/gpiochip0\")\n        .with_line(offset)\n        .as_output(Value::Active)\n        .as_active_low()\n        .request()?;\n    thread::sleep(Duration::from_millis(60)); // press for 60ms\n    req.set_lone_value(Value::Inactive)?;\n    Ok(())\n}"
+						},
+						{
+							"_type": "block",
+							"_key": "k103",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k102",
+									"text": "このボタンを60ミリ秒間押してから離します。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k105",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k104",
+									"text": "「すべて」モードの検出",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k107",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k106",
+									"text": "Somfyリモコンでは、「すべて」モードは単一のLEDとして表示されません。代わりに、すべてのLEDが急速に点滅します。これを検出するために、短時間内にLED入力で複数の急速な変化を監視します。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "code",
+							"_key": "k108",
+							"language": "rust",
+							"code": "pub async fn watch_inputs() -> Result<Input> {\n    let offsets = [\n        Input::L1 as u32,\n        Input::L2 as u32,\n        Input::L3 as u32,\n        Input::L4 as u32,\n    ];\n\n    let req = Request::builder()\n        .on_chip(\"/dev/gpiochip0\")\n        .with_lines(&offsets)\n        .as_input()\n        .with_edge_detection(EdgeDetection::BothEdges)\n        .request()\n        .context(\"Failed to request GPIO lines\")?;\n\n    let mut events = AsyncRequest::new(req).edge_events();\n    let deadline = Instant::now() + Duration::from_millis(300);\n    let mut last_event = None;\n    let mut event_count = 0;\n\n    // 16 = 4 inputs × 2 edges × 2 transitions\n    const ALL_EVENTS_THRESHOLD: u32 = 16;\n\n    while event_count < ALL_EVENTS_THRESHOLD {\n        match timeout_at(deadline, events.next()).await {\n            Ok(Some(Ok(event))) => {\n                last_event = Some(event.offset);\n                event_count += 1;\n            }\n            Ok(Some(Err(err))) => return Err(err).context(\"GPIO edge event\"),\n            _ => break,\n        }\n    }\n\n    if event_count < ALL_EVENTS_THRESHOLD {\n        Input::try_from(last_event.unwrap())\n    } else {\n        Ok(Input::ALL)\n    }\n}"
+						},
+						{
+							"_type": "block",
+							"_key": "k110",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k109",
+									"text": "LEDを300ミリ秒間監視します。急速な変化が多い場合は「すべて」モードです。それ以外の場合は、最後に点灯したLEDを現在の選択として使用します。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k112",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k111",
+									"text": "セキュリティ",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k117",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k114",
+									"href": "https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/",
+									"blank": true
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k113",
+									"text": "自宅の外からブラインドを操作できるため、",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k115",
+									"text": "Cloudflare Tunnel",
+									"marks": [
+										"k114"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k116",
+									"text": "を使用してネットワークを公開せずにインターフェースにアクセスします。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "image",
+							"_key": "k118",
+							"asset": {
+								"$media": {
+									"file": "assets/handshake.webp",
+									"alt": "Cloudflare Tunnelのハンドシェイク図"
+								}
+							},
+							"alt": "Cloudflare Tunnelのハンドシェイク図"
+						},
+						{
+							"_type": "block",
+							"_key": "k120",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k119",
+									"text": "「誰が私のブラインドを操作したの？」という予期しない瞬間はありません。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k122",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k121",
+									"text": "このプロジェクトが重要な理由",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k126",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k123",
+									"text": "私の",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k124",
+									"text": "好奇心",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k125",
+									"text": "を示しています：適切なものを見つける前に複数の技術スタックを探求しました。",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k128",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k127",
+									"text": "実際のハードウェアで作業し、その制約を理解する能力を証明します。",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k131",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k129",
+									"text": "技術的な厳密さ",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k130",
+									"text": "を示しています：クリーンで反応性があり、安全で保守可能なコード",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k133",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k132",
+									"text": "そしてもちろん…ベッドからブラインドを開けることができるという贅沢を存分に楽しんでいます。",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k135",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k134",
+									"text": "次のステップ",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k137",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k136",
+									"text": "システムを天気やスマートアラームに接続して、日の出時にブラインドが自動的に開くようにするかもしれません…ただし、寝坊する予定がない場合に限ります。",
+									"marks": []
+								}
+							]
 						}
 					]
 				},
-				"taxonomies": {
-					"category": ["notes"],
-					"tag": ["opinion"]
-				}
-			},
-			{
-				"id": "post-4",
-				"slug": "small-tools-big-impact",
-				"status": "published",
-				"data": {
-					"title": "Small Tools, Big Impact",
-					"excerpt": "The best developer tools do one thing well and get out of your way. A love letter to focused software.",
-					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1575026615908-666710ae5e47?w=1200&h=800&fit=crop",
-							"alt": "Wrenches and hand tools hanging on a workshop wall",
-							"filename": "small-tools.jpg"
-						}
-					},
-					"content": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "There's a class of software that doesn't get enough appreciation. Not the frameworks or the platforms or the IDEs, but the small, sharp tools that solve one problem so well you stop thinking about them. They become invisible, which is the highest compliment you can pay a tool.",
-									"_key": "k1"
-								}
-							],
-							"_key": "k0"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "I'm talking about things like ripgrep, which searches code so fast it changed how I think about searching. Or jq, which makes JSON feel like a first-class data format in the terminal. Or curl, which has been quietly powering the internet's plumbing for decades.",
-									"_key": "k3"
-								}
-							],
-							"_key": "k2"
-						},
-						{
-							"_type": "block",
-							"style": "h2",
-							"children": [
-								{
-									"_type": "span",
-									"text": "The Unix philosophy, revisited",
-									"_key": "k5"
-								}
-							],
-							"_key": "k4"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Do one thing well. The advice is old enough to be a cliche, but the best modern tools still follow it. They don't try to be platforms. They don't have plugin ecosystems or configuration languages or startup wizards. They do their job and they compose with other tools that do theirs.",
-									"_key": "k7"
-								}
-							],
-							"_key": "k6"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "The temptation is always to add more. One more feature, one more option, one more integration. But every addition is a decision someone has to make, a path through the code that has to be maintained, a thing that can break. The best tools resist this. They stay small, and in staying small, they stay reliable.",
-									"_key": "k9"
-								}
-							],
-							"_key": "k8"
-						}
-					]
-				},
-				"taxonomies": {
-					"category": ["development"],
-					"tag": ["tools"]
-				}
-			},
-			{
-				"id": "post-5",
-				"slug": "designing-with-constraints",
-				"status": "published",
-				"data": {
-					"title": "Designing with Constraints",
-					"excerpt": "Limitations aren't obstacles to creativity. They're the structure that makes creativity possible.",
-					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=1200&h=800&fit=crop",
-							"alt": "Pencils and design tools on a desk",
-							"filename": "designing-with-constraints.jpg"
-						}
-					},
-					"content": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Give a designer a blank canvas and unlimited time, and they'll often produce something mediocre. Give them a tight brief, a small screen, and a deadline, and they'll surprise you. This isn't a paradox - it's how creativity actually works.",
-									"_key": "k1"
-								}
-							],
-							"_key": "k0"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Constraints force decisions. When you can't use more than two typefaces, you have to choose carefully. When the page has to load in under a second, every element earns its place. When the interface has to work on a 320px screen, you discover what's truly essential.",
-									"_key": "k3"
-								}
-							],
-							"_key": "k2"
-						},
-						{
-							"_type": "block",
-							"style": "h2",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Embracing the box",
-									"_key": "k5"
-								}
-							],
-							"_key": "k4"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "The web itself is a constraint. HTML flows in one direction. CSS has a box model. Browsers have viewport sizes and font rendering quirks. You can fight these constraints or you can work with them, and the results are dramatically different.",
-									"_key": "k7"
-								}
-							],
-							"_key": "k6"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "The designs I admire most don't look like they were forced through a framework. They look like they grew naturally from the medium, respecting its grain rather than working against it. That only happens when you treat constraints as creative partners rather than enemies.",
-									"_key": "k9"
-								}
-							],
-							"_key": "k8"
-						}
-					]
-				},
-				"taxonomies": {
-					"category": ["design"],
-					"tag": ["creativity"]
-				}
-			},
-			{
-				"id": "post-6",
-				"slug": "a-weekend-with-a-side-project",
-				"status": "published",
-				"data": {
-					"title": "A Weekend with a Side Project",
-					"excerpt": "No stakeholders, no deadlines, no Jira tickets. Just you and a dumb idea that might turn into something.",
-					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=1200&h=800&fit=crop",
-							"alt": "Code on a screen with a dark theme",
-							"filename": "weekend-side-project.jpg"
-						}
-					},
-					"content": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Saturday morning. Coffee's made, the house is quiet, and I've got an idea that's been nagging at me all week. Not a good idea, necessarily - just a persistent one. A small tool that does a thing I keep doing manually. How hard could it be?",
-									"_key": "k1"
-								}
-							],
-							"_key": "k0"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "This is the best kind of programming. No requirements document, no sprint planning, no pull request reviews. Just a text editor and a problem. The freedom to make terrible architectural decisions, rewrite everything twice, and follow tangents that turn out to be dead ends.",
-									"_key": "k3"
-								}
-							],
-							"_key": "k2"
-						},
-						{
-							"_type": "block",
-							"style": "h2",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Why side projects matter",
-									"_key": "k5"
-								}
-							],
-							"_key": "k4"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Side projects are where you learn things your day job would never teach you. Not because the problems are harder, but because you're free to take risks. Try a language you've never used. Build something without a framework. Deploy to a platform you've only read about. The stakes are zero, which makes the learning maximum.",
-									"_key": "k7"
-								}
-							],
-							"_key": "k6"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "By Sunday evening, the thing sort of works. It's rough, the error handling is nonexistent, and the README is a single sentence. But it solves the problem I set out to solve, and I learned three things I didn't know on Friday. Not a bad weekend.",
-									"_key": "k9"
-								}
-							],
-							"_key": "k8"
-						}
-					]
-				},
-				"taxonomies": {
-					"category": ["development"],
-					"tag": ["creativity"]
-				}
-			},
-			{
-				"id": "post-7",
-				"slug": "notes-on-simplicity",
-				"status": "published",
-				"data": {
-					"title": "Notes on Simplicity",
-					"excerpt": "Simplicity isn't the absence of complexity. It's the result of understanding a problem well enough to solve it cleanly.",
-					"featured_image": {
-						"$media": {
-							"url": "https://images.unsplash.com/photo-1559051668-e1fa58f25786?w=1200&h=800&fit=crop",
-							"alt": "Geometric pattern carved into white paper",
-							"filename": "notes-on-simplicity.jpg"
-						}
-					},
-					"content": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Every piece of software starts simple. A few files, a clear purpose, a small surface area. Then features get added, edge cases get handled, and before long you're looking at something that requires a diagram to understand. This isn't inevitable, but it takes discipline to prevent.",
-									"_key": "k1"
-								}
-							],
-							"_key": "k0"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "The hard part of simplicity isn't the initial design. It's the ongoing resistance to complication. Every feature request, every bug fix, every refactor is an opportunity to add complexity. Saying no is the most important design skill, and the least celebrated.",
-									"_key": "k3"
-								}
-							],
-							"_key": "k2"
-						},
-						{
-							"_type": "block",
-							"style": "h2",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Removing as a feature",
-									"_key": "k5"
-								}
-							],
-							"_key": "k4"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "The best version of a product often has fewer features than the previous one. Not because features were missing, but because someone had the courage to remove things that weren't earning their keep. Every feature has a cost - in maintenance, in cognitive load, in the weight of the interface.",
-									"_key": "k7"
-								}
-							],
-							"_key": "k6"
-						},
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "Simplicity is a practice, not a destination. You never arrive at simple. You just keep asking: is this necessary? Could this be clearer? Is there a way to solve this problem by removing something instead of adding something? The answer is yes more often than you'd expect.",
-									"_key": "k9"
-								}
-							],
-							"_key": "k8"
-						}
-					]
-				},
-				"taxonomies": {
-					"category": ["notes"],
-					"tag": ["opinion"]
-				}
-			},
-			{
-				"id": "post-draft",
-				"slug": "work-in-progress",
-				"status": "draft",
-				"data": {
-					"title": "Work in Progress",
-					"excerpt": "This post is still being written.",
-					"content": [
-						{
-							"_type": "block",
-							"style": "normal",
-							"children": [
-								{
-									"_type": "span",
-									"text": "This is a draft post that won't appear in the public listing.",
-									"_key": "k1"
-								}
-							],
-							"_key": "k0"
-						}
-					]
-				}
+				"bylines": [
+					{
+						"byline": "byline-thibault"
+					}
+				],
+				"translationOf": "post-gpio"
 			}
 		]
 	}
