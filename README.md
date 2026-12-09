@@ -1,68 +1,270 @@
-# EmDash Blog Template (Cloudflare)
+# thibaultvieux-blog
 
-A clean, minimal blog built with [EmDash](https://github.com/emdash-cms/emdash) and deployed on Cloudflare Workers with D1 and R2.
+The blog at [blog.thibaultvieux.com](https://blog.thibaultvieux.com). It is an [EmDash](https://emdashcms.com) site built from the official blog template: Astro on a Cloudflare Worker, with D1 for content and R2 for media. Posts are written in the admin panel at [`/_emdash/admin`](https://blog.thibaultvieux.com/_emdash/admin) in English, French and Japanese.
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/emdash-cms/templates/tree/main/blog-cloudflare)
-
-![Blog template homepage](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/blog/latest/homepage-light-desktop.jpg)
-
-## What's Included
-
-- Featured post hero on the homepage
-- Post archive with reading time estimates
-- Category and tag archives
-- Full-text search
-- RSS feed
-- SEO metadata and JSON-LD
-- Dark/light mode
+The portfolio at [thibaultvieux.com](https://thibaultvieux.com) is a separate Worker. It reads the post list from this site (see [Feeds for other sites](#feeds-for-other-sites)) and links here.
 
 ## Pages
 
-| Page | Route |
+English is the default language and has no prefix. French lives under `/fr`, Japanese under `/ja`.
+
+| Page | English | French | Japanese |
+|---|---|---|---|
+| Home | `/` | `/fr` | `/ja` |
+| All posts | `/posts` | `/fr/posts` | `/ja/posts` |
+| Post | `/posts/:slug` | `/fr/posts/:slug` | `/ja/posts/:slug` |
+| Category | `/category/:slug` | `/fr/category/:slug` | `/ja/category/:slug` |
+| Tag | `/tag/:slug` | `/fr/tag/:slug` | `/ja/tag/:slug` |
+| Search | `/search` | `/fr/search` | `/ja/search` |
+| Static page | `/pages/:slug` | `/fr/pages/:slug` | `/ja/pages/:slug` |
+| RSS | `/rss.xml` | `/fr/rss.xml` | `/ja/rss.xml` |
+| Post list (JSON) | `/api/posts.json` | `/fr/api/posts.json` | `/ja/api/posts.json` |
+
+There is one set of page files in `src/pages`. A `/fr/…` or `/ja/…` request has no page of its own, so Astro rewrites it to the unprefixed page, which then renders in `Astro.currentLocale` (`i18n.routing.fallbackType: "rewrite"` in `astro.config.mjs`).
+
+## Write a post
+
+1. Open [`/_emdash/admin`](https://blog.thibaultvieux.com/_emdash/admin) and sign in with your passkey.
+2. Go to **Posts** and select **New**. Write it in English first.
+3. Fill in **Title**, **Excerpt** (shown on cards and in the feeds), **Featured Image** (the cover) and the content. Type `/` in the editor for images, galleries and code blocks.
+4. For a code block, set its language (for example `rust`) to get syntax highlighting. The languages that highlight are listed in `src/utils/highlight.ts`; anything else shows as plain text.
+5. Pick a category, tags and a byline in the sidebar.
+6. Select **Publish**.
+
+The post is live at `/posts/<slug>` straight away, and in `/rss.xml` and `/api/posts.json` within five minutes, which is how long those two are cached.
+
+## Translate a post
+
+Each translation is its own entry, with its own slug, status and history. It is linked to the original, so the language switcher and the `hreflang` tags find it.
+
+1. Open the English post in the admin.
+2. In the sidebar's **Translations** panel, select **Translate** next to French or Japanese. EmDash creates a draft that starts as a copy of the English post.
+3. Translate the title, excerpt and content. Keep the slug the same as the English one unless you have a reason to change it: the portfolio builds its links from the slug in each locale's feed, so either choice works, but one slug is easier to follow.
+4. Select **Publish**. Repeat for the other language.
+
+Until a post is translated, `/fr/posts/<slug>` and `/ja/posts/<slug>` show the English post with a one-line notice, and the post is left out of the French and Japanese lists and feeds.
+
+What else is translated, and where:
+
+| What | Where |
 |---|---|
-| Homepage | `/` |
-| All posts | `/posts` |
-| Single post | `/posts/:slug` |
-| Category archive | `/category/:slug` |
-| Tag archive | `/tag/:slug` |
-| Search | `/search` |
-| Static pages | `/pages/:slug` |
-| 404 | fallback |
+| Categories and tags | **Taxonomies** in the admin. A term has one row per language. A term with no translation falls back to its English label. |
+| Navigation menu | **Menus** in the admin. There is one `primary` menu per language, and the French and Japanese ones link to `/fr/…` and `/ja/…`. |
+| Sidebar and footer widgets | **Widgets** in the admin. EmDash does not translate widget areas, so each language has its own: `sidebar` and `footer` for English, `sidebar-fr`, `footer-fr`, `sidebar-ja`, `footer-ja` for the others. |
+| Author | **Bylines** in the admin. An author only shows on a translated post when the byline exists in that language. |
+| Buttons, labels, empty states | `src/utils/i18n.ts`. These belong to the template, not to the CMS. |
+| Site tagline | The English one is in **Settings**. The French and Japanese ones are the `site.tagline` entries in `src/utils/i18n.ts`. |
 
-## Screenshots
+To add a language, add it to `i18n.locales` in `astro.config.mjs` and to `LOCALES`, `LOCALE_NAMES` and the message tables in `src/utils/i18n.ts`, then create its menu and widget areas in the admin.
 
-| | Desktop | Mobile |
+## Feeds for other sites
+
+Both feeds are public: no token, no cookie. They send `Access-Control-Allow-Origin: *`, so a browser on another origin can read them, and a server-side `fetch` works the same way. Both are cached for five minutes (`Cache-Control: public, max-age=300`).
+
+### JSON
+
+```
+GET https://blog.thibaultvieux.com/api/posts.json        English
+GET https://blog.thibaultvieux.com/fr/api/posts.json     French
+GET https://blog.thibaultvieux.com/ja/api/posts.json     Japanese
+```
+
+`?locale=fr` on any of them selects the locale too. Published posts only, newest first.
+
+| Query parameter | Default | Meaning |
 |---|---|---|
-| Light | ![homepage light desktop](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/blog/latest/homepage-light-desktop.jpg) | ![homepage light mobile](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/blog/latest/homepage-light-mobile.jpg) |
-| Dark | ![homepage dark desktop](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/blog/latest/homepage-dark-desktop.jpg) | ![homepage dark mobile](https://raw.githubusercontent.com/emdash-cms/emdash/main/assets/templates/blog/latest/homepage-dark-mobile.jpg) |
+| `locale` | from the URL prefix | `en`, `fr` or `ja`. Anything else is a 400. |
+| `limit` | `20` | Posts per page, 1 to 50. |
+| `cursor` | none | The `nextCursor` of the previous page. |
 
-## Infrastructure
+Response:
 
-- **Runtime:** Cloudflare Workers
-- **Database:** D1
-- **Storage:** R2
-- **Framework:** Astro with `@astrojs/cloudflare`
+```jsonc
+{
+  "locale": "fr",
+  // The same list in every locale
+  "locales": {
+    "en": "https://blog.thibaultvieux.com/api/posts.json",
+    "fr": "https://blog.thibaultvieux.com/fr/api/posts.json",
+    "ja": "https://blog.thibaultvieux.com/ja/api/posts.json"
+  },
+  "posts": [
+    {
+      // Same value for every translation of this post
+      "id": "01M9E2012AXE9FSA1HNDXW8EEE",
+      "slug": "home-automation-with-raspberry-pi",
+      "locale": "fr",
+      "title": "Automatisation domestique avec Raspberry Pi",
+      "excerpt": "D'un bricolage familial à un système Rust en temps réel",
+      // Absolute URL of the post in this locale
+      "url": "https://blog.thibaultvieux.com/fr/posts/home-automation-with-raspberry-pi",
+      "publishedAt": "2025-08-12T12:00:00.000Z",
+      "updatedAt": "2025-08-12T12:00:00.000Z",
+      // Minutes
+      "readingTime": 3,
+      // null when the post has no featured image
+      "cover": {
+        // Absolute URL of the original file, readable without authentication
+        "url": "https://blog.thibaultvieux.com/_emdash/api/media/file/01M9E2010KPDXVKJYCT0FKZ66V.webp",
+        "alt": "Carte Remote GPIO",
+        "width": 1024,
+        "height": 576,
+        "mimeType": "image/webp"
+      },
+      "categories": [{ "slug": "projects", "label": "Projets" }],
+      "tags": [{ "slug": "rust", "label": "Rust" }],
+      "authors": ["Thibault Vieux"]
+    }
+  ],
+  // Pass as ?cursor= for the next page; null on the last page
+  "nextCursor": null
+}
+```
 
-## Local Development
+An error is `{ "error": "<message>" }` with status 400.
+
+A post that has no translation in the requested locale is not in that locale's list. To show every post in French with English as a fallback, fetch both lists and match them on `id`.
+
+### RSS
+
+```
+GET https://blog.thibaultvieux.com/rss.xml        English
+GET https://blog.thibaultvieux.com/fr/rss.xml     French
+GET https://blog.thibaultvieux.com/ja/rss.xml     Japanese
+```
+
+RSS 2.0 with the 20 newest posts. Each `<item>` has `title`, `link`, `guid`, `pubDate`, `description` (the excerpt), `dc:creator`, one `category` per category and tag, and the cover image twice: as `<media:content url="…" medium="image" type="…" width="…" height="…">` with the alt text in `<media:description>`, and as `<enclosure url="…" type="…">` for readers that only know enclosures.
+
+### Old portfolio URLs
+
+The first post used to live on the portfolio. Redirect its old URLs like this:
+
+| From | To |
+|---|---|
+| `https://thibaultvieux.com/blog/gpio` | `https://blog.thibaultvieux.com/posts/home-automation-with-raspberry-pi` |
+| `https://thibaultvieux.com/fr/blog/gpio` | `https://blog.thibaultvieux.com/fr/posts/home-automation-with-raspberry-pi` |
+| `https://thibaultvieux.com/ja/blog/gpio` | `https://blog.thibaultvieux.com/ja/posts/home-automation-with-raspberry-pi` |
+
+## Develop locally
 
 ```bash
 bun install
 bun dev
 ```
 
-Open http://localhost:4321/_emdash/admin and complete the setup wizard. EmDash runs database migrations and applies the blog seed during setup. The site is available at http://localhost:4321.
-
-## Deploying
+`bun dev` runs the site at http://localhost:4321 against a local D1 database and R2 bucket in `.wrangler/`. On a fresh checkout, open http://localhost:4321/_emdash/api/setup/dev-bypass?content=1 once: it applies `seed/seed.json`, including the first post in three languages, and signs you in as a development admin. Then run the same fixes production got:
 
 ```bash
-bun wrangler login
+bunx wrangler d1 execute thibaultvieux-blog --local --file scripts/post-seed.sql
+```
+
+| Command | What it does |
+|---|---|
+| `bun dev` | Development server |
+| `bun run typecheck` | `astro check` |
+| `bun run build` | Production build into `dist/` |
+| `bun run deploy` | Build, then `wrangler deploy` |
+
+`.env` holds `EMDASH_ENCRYPTION_KEY` for local development. It is gitignored. Copy `.env.example` and generate a key if you don't have one.
+
+## Deploy
+
+```bash
 bun run deploy
 ```
 
-The first deployment provisions the named D1 database and R2 bucket from `wrangler.jsonc`. See [Deploy to Cloudflare](https://docs.emdashcms.com/deployment/cloudflare/) for production setup, or use the deploy button above.
+This builds the site and uploads the Worker `thibaultvieux-blog` to the Cloudflare account in `wrangler.jsonc`. Pending EmDash database migrations run on the first request after a deploy. Content and media live in D1 and R2 and are not touched by a deploy.
 
-## See Also
+| Resource | Name | Binding |
+|---|---|---|
+| Worker | `thibaultvieux-blog` | |
+| Custom domain | `blog.thibaultvieux.com` | |
+| D1 database | `thibaultvieux-blog` (`821d61fd-cffc-4683-8729-9c4e53103caf`) | `DB` |
+| R2 bucket | `thibaultvieux-blog-media` | `MEDIA` |
+| KV namespace | created by Wrangler on the first deploy, for sessions | `SESSION` |
+| Durable Object | `EmDashRoom`, for co-editing | `EMDASH_ROOMS` |
+| Cron Trigger | every minute, for scheduled publishing and maintenance | |
 
-- [Node.js variant](../blog) -- same template using SQLite and local file storage
-- [All templates](../)
+Worker secrets, set with `bunx wrangler secret put <NAME>` and never committed:
+
+| Secret | Purpose |
+|---|---|
+| `EMDASH_ENCRYPTION_KEY` | Encrypts plugin settings stored in D1. Keep a copy somewhere safe: D1 backups are useless for those settings without it. |
+| `SETUP_KEY` | Unlocks the setup wizard. See below. Delete it once you have an admin account. |
+
+The Worker is about 6 MB compressed, which is over the 3 MB limit of the Workers Free plan, so the account needs Workers Paid.
+
+## The admin and the setup lock
+
+The admin at `/_emdash/admin` uses EmDash's passkey sign-in. There are no passwords.
+
+EmDash makes whoever finishes the setup wizard the first administrator, and on a new site the wizard is open to every visitor. To close that window, `src/worker.ts` answers 404 on the wizard's page and API unless the request carries the `SETUP_KEY` secret. To create the first admin account:
+
+1. Open `https://blog.thibaultvieux.com/_emdash/admin/setup?setup_key=<SETUP_KEY>`. The key moves into a cookie that lasts an hour.
+2. Follow the wizard: confirm the site title, enter your email, register a passkey. Do this on `blog.thibaultvieux.com`: a passkey only works on the domain that created it.
+3. Add a second passkey from another device under your account settings, so losing one device does not lock you out. Email is not configured, so there is no magic-link recovery.
+4. Delete the key: `bunx wrangler secret delete SETUP_KEY`.
+
+Once an admin exists, EmDash refuses setup by itself, with or without the key.
+
+## Set up from nothing
+
+Only needed to recreate the site on an empty account.
+
+1. Enable R2 for the account in the Cloudflare dashboard, then create the resources and put the D1 id in `wrangler.jsonc`:
+
+   ```bash
+   bunx wrangler d1 create thibaultvieux-blog
+   bunx wrangler r2 bucket create thibaultvieux-blog-media
+   ```
+
+2. Deploy, then set the secrets:
+
+   ```bash
+   bun run deploy
+   bunx wrangler secret put EMDASH_ENCRYPTION_KEY   # paste the value from .env
+   openssl rand -hex 32 | tee .setup-key | bunx wrangler secret put SETUP_KEY
+   ```
+
+   `.setup-key` is gitignored.
+
+3. Load the first post. The seed embeds the images in `seed/assets/` in the Worker and stores them in R2. Repeat the request until `data.seedComplete` is `true`: a large seed is applied over several requests.
+
+   ```bash
+   curl -X POST https://blog.thibaultvieux.com/_emdash/api/setup \
+     -H "x-setup-key: $(cat .setup-key)" \
+     -H "content-type: application/json" \
+     -H "x-emdash-request: 1" \
+     -d '{"title":"Thibault Vieux","tagline":"Notes on software, hardware and things I build.","includeContent":true}'
+   ```
+
+4. Fix what a seed file cannot express, the original publication date and the author's French and Japanese bylines:
+
+   ```bash
+   bunx wrangler d1 execute thibaultvieux-blog --remote --file scripts/post-seed.sql
+   ```
+
+5. Create the admin account as described in [The admin and the setup lock](#the-admin-and-the-setup-lock).
+
+## Where things are
+
+| Path | What it holds |
+|---|---|
+| `astro.config.mjs` | Astro, the EmDash integration, locales, fonts |
+| `wrangler.jsonc` | Worker name, domain, bindings |
+| `src/worker.ts` | Worker entry point and the setup lock |
+| `src/layouts/Base.astro` | Page shell: header, footer, language switcher |
+| `src/pages/` | One file per route, shared by all three languages |
+| `src/pages/api/posts.json.ts`, `src/pages/rss.xml.ts` | The two feeds |
+| `src/utils/i18n.ts` | Locales and interface strings |
+| `src/utils/post-feed.ts` | Post summaries shared by the feeds |
+| `src/utils/highlight.ts`, `src/components/CodeBlock.astro` | Syntax highlighting for code blocks |
+| `src/styles/theme.css` | Design token overrides. The template's design is unchanged. |
+| `seed/seed.json`, `seed/assets/` | Content model, menus, widgets and the first post |
+| `scripts/post-seed.sql` | One-off fixes applied after the seed |
+
+## See also
+
 - [EmDash documentation](https://docs.emdashcms.com/)
+- [Internationalization in EmDash](https://docs.emdashcms.com/guides/internationalization/)
+- [Deploy EmDash to Cloudflare](https://docs.emdashcms.com/deployment/cloudflare/)

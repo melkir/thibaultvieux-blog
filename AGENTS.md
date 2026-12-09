@@ -20,6 +20,19 @@ The admin UI is at `http://localhost:4321/_emdash/admin`.
 | `src/layouts/Base.astro` | Base layout with EmDash wiring (menus, search, page contributions)                 |
 | `src/pages/`             | Astro pages -- all server-rendered                                                 |
 
+## This Site
+
+The blog at blog.thibaultvieux.com, built from the EmDash blog template. Read `README.md` first: it covers the routes, the feeds other sites read, deployment and the setup lock.
+
+- **Three languages.** English is the default and unprefixed; French is under `/fr`, Japanese under `/ja`. There is one set of page files: Astro rewrites `/fr/…` and `/ja/…` to the unprefixed page (`i18n.routing.fallbackType: "rewrite"`), so read the locale from `Astro.currentLocale`, never from the URL. After a rewrite `Astro.url.pathname` has no locale prefix; use `requestPath(Astro)` from `src/utils/i18n.ts` for the path the visitor asked for.
+- **Every content query passes `locale`.** `getEmDashCollection`, `getEmDashEntry`, `getMenu`, `getTaxonomyTerms`, `getTermsForEntries` and `search` all take it. Without it they answer in English.
+- **Every internal link goes through `localePath(locale, path)`**, and every visible string through `useTranslations(locale)`. Add new strings to all three tables in `src/utils/i18n.ts`.
+- **Links to an entry use `entry.data.slug`**, not `entry.id`: for a translation `entry.id` is `fr/my-post`.
+- **Widget areas are per language**: `sidebar`/`footer`, `sidebar-fr`/`footer-fr`, `sidebar-ja`/`footer-ja`. Use `widgetAreaName(locale, name)`.
+- **The feeds are a public contract** with the portfolio site: `src/pages/api/posts.json.ts` and `src/pages/rss.xml.ts`. Don't rename fields without updating the README and the portfolio.
+- **Keep the template's design.** The owner likes it as it is. Additions reuse its tokens and classes.
+- The package manager is Bun.
+
 ## Skills
 
 Agent skills are in `.agents/skills/`. Load them when working on specific tasks:
@@ -57,14 +70,17 @@ A blog with posts, pages, categories, tags, full-text search, and RSS. Designed 
 | Page        | `/pages/[slug]`    | Static page content (Portable Text)                                                                                            |
 | Category    | `/category/[slug]` | Card grid of posts in a category                                                                                               |
 | Tag         | `/tag/[slug]`      | Card grid of posts with a tag                                                                                                  |
-| RSS         | `/rss.xml`         | Generated feed                                                                                                                 |
+| RSS         | `/rss.xml`         | Generated feed, with cover images                                                                                              |
+| Post list   | `/api/posts.json`  | Public JSON list of posts for other sites                                                                                      |
+
+Each path also exists under `/fr` and `/ja`.
 
 ## Schema
 
 - `posts` collection: `title`, `featured_image`, `content` (Portable Text), `excerpt` (text).
 - `pages` collection: `title`, `content` (Portable Text). Used for `/about` etc.
 - Taxonomies: `category`, `tag`.
-- Single `primary` menu (Home, About, Posts by default).
+- One `primary` menu per language (Home, Posts, Portfolio).
 
 Site settings have `title` and `tagline`. The title renders in the header, the home page intro, and the footer; the tagline renders under the title in the home page intro and in the footer.
 
