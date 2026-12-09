@@ -6,7 +6,16 @@ import {
 } from "emdash";
 import Base from "../layouts/Base.astro";
 import PostCard from "../components/PostCard.astro";
+import {
+	localePath,
+	localizedTagline,
+	resolveLocale,
+	useTranslations,
+} from "../utils/i18n";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
 
 // Limit to what we render (1 featured + 6 grid). The DB does the slicing
 // instead of fetching every post and discarding the tail in JS.
@@ -14,12 +23,15 @@ const POSTS_PER_PAGE = 7;
 
 const [{ entries: posts, cacheHint }, settings] = await Promise.all([
 	getEmDashCollection("posts", {
+		locale,
 		orderBy: { published_at: "desc" },
 		limit: POSTS_PER_PAGE + 1, // +1 to detect "view all" need
 	}),
 	getSiteSettings(),
 ]);
-const { siteTitle, siteTagline } = resolveBlogSiteIdentity(settings);
+const identity = resolveBlogSiteIdentity(settings);
+const siteTitle = identity.siteTitle;
+const siteTagline = localizedTagline(locale, identity.siteTagline);
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
@@ -43,7 +55,9 @@ const tagEntryIds = [
 	...(featuredPost ? [featuredPost.data.id] : []),
 	...gridPosts.map((p) => p.data.id),
 ];
-const tagsByEntry = await getTermsForEntries("posts", tagEntryIds, "tag");
+const tagsByEntry = await getTermsForEntries("posts", tagEntryIds, "tag", {
+	locale,
+});
 
 const featuredTags = featuredPost
 	? (tagsByEntry.get(featuredPost.data.id) ?? []).map((t) => ({
@@ -65,12 +79,12 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 	<header class="band intro">
 		<div class="frame home-intro">
 			<div>
-				<p class="eyebrow">Blog</p>
+				<p class="eyebrow">{t("home.eyebrow")}</p>
 				<h1 class="intro__title">{siteTitle}</h1>
 				{siteTagline && <p class="intro__subtitle">{siteTagline}</p>}
 			</div>
 			<a
-				href="/rss.xml"
+				href={localePath(locale, "/rss.xml")}
 				type="application/rss+xml"
 				class="btn btn--ghost btn--sm home-intro__rss"
 			>
@@ -87,7 +101,7 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 					<path d="M4 4a16 16 0 0 1 16 16"></path>
 					<circle cx="5" cy="19" r="1"></circle>
 				</svg>
-				RSS feed
+				{t("footer.rss")}
 			</a>
 		</div>
 	</header>
@@ -97,13 +111,13 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 			<section class="band section">
 				<div class="frame">
 					<div class="empty-state">
-						<h2 class="empty-state__title">No posts yet</h2>
+						<h2 class="empty-state__title">{t("home.emptyTitle")}</h2>
 						<p class="empty-state__text">
-							Create your first post in the admin panel.
+							{t("home.emptyText")}
 						</p>
 						<div class="empty-state__actions">
 							<a href="/_emdash/admin/content/posts/new" class="btn">
-								Create a post
+								{t("home.emptyAction")}
 							</a>
 						</div>
 					</div>
@@ -130,11 +144,12 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 						<div class="frame">
 							<div class="section-head">
 								<h2 id="latest-posts" class="section-head__title">
-									Latest posts
+									{t("home.latest")}
 								</h2>
 								{hasMorePosts && (
-									<a href="/posts" class="arrow-link">
-										View all<span class="sr-only"> posts</span>
+									<a href={localePath(locale, "/posts")} class="arrow-link">
+										{t("home.viewAll")}
+										<span class="sr-only">{t("home.viewAllSuffix")}</span>
 										<svg
 											viewBox="0 0 24 24"
 											fill="none"

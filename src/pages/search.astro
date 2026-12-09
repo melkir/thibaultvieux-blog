@@ -3,6 +3,12 @@ export const prerender = false;
 
 import { search, SearchUnavailableError, type SearchResponse } from "emdash";
 import Base from "../layouts/Base.astro";
+import { localePath, resolveLocale, useTranslations } from "../utils/i18n";
+
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const postsPath = localePath(locale, "/posts");
+const searchPath = localePath(locale, "/search");
 
 const query = Astro.url.searchParams.get("q")?.trim() || "";
 
@@ -14,7 +20,11 @@ let searchResponse: SearchResponse = { items: [] };
 let searchUnavailable = false;
 if (query) {
 	try {
-		searchResponse = await search(query, { collections: ["posts"], limit: 30 });
+		searchResponse = await search(query, {
+			collections: ["posts"],
+			locale,
+			limit: 30,
+		});
 	} catch (error) {
 		if (!(error instanceof SearchUnavailableError)) throw error;
 		searchUnavailable = true;
@@ -35,12 +45,12 @@ function escapeHtml(text: string) {
 // title. When it is the whole title, show its highlights in the heading
 // instead of repeating the title underneath.
 const rows = results.map((result) => {
-	const title = result.title ?? "Untitled";
+	const title = result.title ?? t("post.untitled");
 	const snippetIsTitle =
 		result.snippet?.replaceAll("<mark>", "").replaceAll("</mark>", "") ===
 		escapeHtml(title);
 	return {
-		path: `/posts/${result.slug ?? result.id}`,
+		path: localePath(locale, `/posts/${result.slug ?? result.id}`),
 		title,
 		titleHtml: snippetIsTitle ? result.snippet : undefined,
 		snippet: snippetIsTitle ? undefined : result.snippet,
@@ -48,26 +58,26 @@ const rows = results.map((result) => {
 });
 
 const countLabel = nextCursor
-	? `Top ${rows.length} results`
-	: `${rows.length} ${rows.length === 1 ? "result" : "results"}`;
+	? t("search.top", { n: rows.length })
+	: t(rows.length === 1 ? "search.one" : "search.many", { n: rows.length });
 ---
 
 <Base
-	title={query ? `Search: ${query}` : "Search"}
-	description="Search blog posts"
+	title={query ? t("search.titleQuery", { query }) : t("search.title")}
+	description={t("search.description")}
 >
 	<header class="band intro">
 		<div class="frame">
-			<p class="eyebrow">Search</p>
-			<h1 class="intro__title">What are you looking for?</h1>
+			<p class="eyebrow">{t("search.title")}</p>
+			<h1 class="intro__title">{t("search.heading")}</h1>
 			<form
 				method="get"
-				action="/search"
+				action={searchPath}
 				role="search"
-				aria-label="Posts"
+				aria-label={t("search.posts")}
 				class="search-form"
 			>
-				<label for="search-query" class="sr-only">Search posts</label>
+				<label for="search-query" class="sr-only">{t("search.label")}</label>
 				<div class="search-field">
 					<svg
 						class="search-field__icon"
@@ -87,17 +97,19 @@ const countLabel = nextCursor
 						type="search"
 						name="q"
 						value={query}
-						placeholder="Search posts"
+						placeholder={t("search.label")}
 						autofocus={!query}
 					/>
-					<button type="submit" class="btn search-field__submit">Search</button>
+					<button type="submit" class="btn search-field__submit">
+						{t("search.submit")}
+					</button>
 				</div>
 			</form>
 			{
 				!query && (
 					<p class="search-hint">
-						Searches post titles and full text. Not sure where to start?{" "}
-						<a href="/posts">Browse all posts</a>.
+						{t("search.hint")}{" "}
+						<a href={postsPath}>{t("posts.browseAll")}</a>.
 					</p>
 				)
 			}
@@ -110,17 +122,17 @@ const countLabel = nextCursor
 				<div class="frame">
 					{searchUnavailable ? (
 						<div class="empty-state">
-							<h2 class="empty-state__title">Search isn't available right now</h2>
-							<p class="empty-state__text">Please try again later.</p>
+							<h2 class="empty-state__title">{t("search.unavailable")}</h2>
+							<p class="empty-state__text">{t("search.tryLater")}</p>
 						</div>
 					) : rows.length > 0 ? (
 						<>
 							<div class="section-head">
 								<p class="search-summary">
-									<strong>{countLabel}</strong> for “{query}”
+									<strong>{countLabel}</strong> {t("search.for", { query })}
 								</p>
-								<a href="/posts" class="arrow-link">
-									All posts
+								<a href={postsPath} class="arrow-link">
+									{t("posts.all")}
 									<svg
 										viewBox="0 0 24 24"
 										fill="none"
@@ -174,14 +186,13 @@ const countLabel = nextCursor
 						</>
 					) : (
 						<div class="empty-state">
-							<h2 class="empty-state__title">No results for “{query}”</h2>
+							<h2 class="empty-state__title">{t("search.none", { query })}</h2>
 							<p class="empty-state__text">
-								Check the spelling, try fewer or different words, or browse
-								every post instead.
+								{t("search.noneText")}
 							</p>
 							<div class="empty-state__actions">
-								<a href="/posts" class="btn btn--ghost">
-									Browse all posts
+								<a href={postsPath} class="btn btn--ghost">
+									{t("posts.browseAll")}
 								</a>
 							</div>
 						</div>

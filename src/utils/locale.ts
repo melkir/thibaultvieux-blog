@@ -21,10 +21,14 @@ const g = globalThis as Record<symbol, unknown>;
 // eslint-disable-next-line typescript/no-unsafe-type-assertion -- globalThis singleton pattern
 const dateFormats = (g[DATE_FORMATS_KEY] ??= new Map()) as Map<string, Intl.DateTimeFormat>;
 
-/** Formats a date in the site's locale, or in US English without one. */
-export function formatDate(date: Date, month: "long" | "short"): string {
+/**
+ * Formats a date in the given locale. Without one it uses the site's default
+ * locale, or US English when the site has none.
+ */
+export function formatDate(date: Date, month: "long" | "short", pageLocale?: string): string {
 	if (Number.isNaN(date.getTime())) return "Invalid Date";
-	const locale = getSiteLocale() ?? "en-US";
+	// "en" alone formats like en-US, which is what the default locale wants.
+	const locale = pageLocale ?? getSiteLocale() ?? "en-US";
 	const key = `${locale}:${month}`;
 	let format = dateFormats.get(key);
 	if (!format) {

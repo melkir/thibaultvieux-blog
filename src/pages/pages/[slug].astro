@@ -7,6 +7,7 @@ import {
 } from "emdash";
 import { PortableText } from "emdash/ui";
 import Base from "../../layouts/Base.astro";
+import { requestPath, resolveLocale } from "../../utils/i18n";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
 import "../../styles/prose.css";
 
@@ -16,7 +17,9 @@ if (!slug) {
 	return Astro.rewrite("/404");
 }
 
-const { entry: page, error, cacheHint } = await getEmDashEntry("pages", slug);
+const { entry: page, error, cacheHint } = await getEmDashEntry("pages", slug, {
+	locale: resolveLocale(Astro.currentLocale),
+});
 if (error) throw error;
 
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
@@ -28,7 +31,7 @@ const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
 const seo = getSeoMeta(page, {
 	siteTitle,
 	siteUrl: Astro.url.origin,
-	path: Astro.url.pathname.replace(/\/$/, ""),
+	path: requestPath(Astro),
 });
 ---
 

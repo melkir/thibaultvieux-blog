@@ -9,7 +9,17 @@ import {
 import { createPublicPageContext } from "emdash/page";
 import LiveSearch from "emdash/ui/search";
 import { Font } from "astro:assets";
-import { getSiteLocale } from "../utils/locale";
+import {
+	LOCALES,
+	LOCALE_NAMES,
+	localePath,
+	localizedTagline,
+	requestPath,
+	resolveLocale,
+	useTranslations,
+	widgetAreaName,
+	type Locale,
+} from "../utils/i18n";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 import "../styles/tokens.css";
 import "../styles/theme.css";
@@ -27,6 +37,14 @@ interface Props {
 	author?: string | null;
 	/** Pass content reference for plugin page contributions on content pages */
 	content?: { collection: string; id: string; slug?: string | null };
+	/**
+	 * Language switcher targets, when a translation lives at a different path
+	 * (a post with its own slug per locale). Other pages keep the same path
+	 * in every locale and need nothing here.
+	 */
+	alternates?: Partial<Record<Locale, string>>;
+	/** Unprefixed path for locales missing from `alternates`, e.g. "/posts". */
+	alternatesFallback?: string;
 }
 
 const {
@@ -41,19 +59,26 @@ const {
 	modifiedTime,
 	author,
 	content,
+	alternates,
+	alternatesFallback,
 } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const homePath = localePath(locale, "/");
+const rssPath = localePath(locale, "/rss.xml");
+
 const [settingsResult, menuResult] = await Promise.all([
 	getSiteSettingsWithCacheHint(),
-	getMenuWithCacheHint("primary"),
+	getMenuWithCacheHint("primary", { locale }),
 ]);
 if (Astro.cache?.enabled) {
 	Astro.cache.set(settingsResult.cacheHint);
 	Astro.cache.set(menuResult.cacheHint);
 }
 
-const { siteTitle, siteTagline, siteLogo } = resolveBlogSiteIdentity(
-	settingsResult.data,
-);
+const identity = resolveBlogSiteIdentity(settingsResult.data);
+const { siteTitle, siteLogo } = identity;
+const siteTagline = localizedTagline(locale, identity.siteTagline);
 const titleIncludesSiteName =
 	title === siteTitle ||
 	title.endsWith(` | ${siteTitle}`) ||
@@ -84,7 +109,8 @@ const pageCtx = createPublicPageContext({
 const isLoggedIn = !!Astro.locals.user;
 
 const TRAILING_SLASH = /\/$/;
-const currentPath = Astro.url.pathname.replace(TRAILING_SLASH, "") || "/";
+// The requested path, with its locale prefix: menu URLs carry the prefix too.
+const currentPath = requestPath(Astro);
 
 /** "page" for the current page, "true" for its parent section (e.g. Posts on a post). */
 function navCurrent(url: string): "page" | "true" | undefined {
@@ -98,11 +124,23 @@ function navCurrent(url: string): "page" | "true" | undefined {
 	if (target.search && target.search !== Astro.url.search) return undefined;
 	const path = target.pathname.replace(TRAILING_SLASH, "") || "/";
 	if (path === currentPath) return "page";
-	if (path !== "/" && currentPath.startsWith(`${path}/`)) return "true";
+	if (path !== homePath && currentPath.startsWith(`${path}/`)) return "true";
 	return undefined;
 }
 
-const lang = getSiteLocale() ?? "en";
+// One link per language. Pages share their path across locales, so the
+// default target is the current page under the other prefix.
+const pagePath = Astro.url.pathname.replace(TRAILING_SLASH, "") || "/";
+const languages = LOCALES.map((code) => ({
+	code,
+	name: LOCALE_NAMES[code],
+	current: code === locale,
+	href: alternates
+		? (alternates[code] ?? localePath(code, alternatesFallback ?? "/"))
+		: localePath(code, pagePath) + Astro.url.search,
+}));
+
+const lang = locale;
 const monogram = [...siteTitle.trim()][0]?.toUpperCase() ?? "";
 const year = new Date().getFullYear();
 ---
@@ -119,8 +157,8 @@ const year = new Date().getFullYear();
 		<link
 			rel="alternate"
 			type="application/rss+xml"
-			title={`${siteTitle} RSS Feed`}
-			href="/rss.xml"
+			title={t("rss.title", { site: siteTitle })}
+			href={rssPath}
 		/>
 		<script is:inline>
 			// Apply an explicit theme choice immediately to prevent flash.
@@ -138,10 +176,10 @@ const year = new Date().getFullYear();
 	</head>
 	<body>
 		<EmDashBodyStart page={pageCtx} />
-		<a href="#main" class="skip-link">Skip to content</a>
+		<a href="#main" class="skip-link">{t("nav.skip")}</a>
 		<header class="site-header">
 			<div class="frame site-header__inner">
-				<a href="/" class="brand">
+				<a href={homePath} class="brand">
 					{
 						siteLogo ? (
 							<img
@@ -163,7 +201,7 @@ const year = new Date().getFullYear();
 				</a>
 				{
 					menuItems.length > 0 && (
-						<nav class="site-nav" aria-label="Main">
+						<nav class="site-nav" aria-label={t("nav.main")}>
 							<ul>
 								{menuItems.map((item) => (
 									<li>
@@ -186,7 +224,7 @@ const year = new Date().getFullYear();
 					)
 				}
 				<div class="site-header__actions">
-					<div class="site-search" role="search" aria-label="Site">
+					<div class="site-search" role="search" aria-label={t("nav.site")}>
 						<svg
 							class="site-search__icon"
 							viewBox="0 0 24 24"
@@ -200,7 +238,7 @@ const year = new Date().getFullYear();
 							></path></svg
 						>
 						<LiveSearch
-							placeholder="Search"
+							placeholder={t("nav.search")}
 							class="site-search__field"
 							inputClass="site-search-input"
 							resultsClass="site-search-results"
@@ -212,9 +250,9 @@ const year = new Date().getFullYear();
 						>
 					</div>
 					<a
-						href="/search"
+						href={localePath(locale, "/search")}
 						class="icon-btn site-search-link"
-						aria-label="Search"
+						aria-label={t("nav.search")}
 					>
 						<svg
 							viewBox="0 0 24 24"
@@ -231,7 +269,7 @@ const year = new Date().getFullYear();
 					{
 						isLoggedIn && (
 							<a href="/_emdash/admin" class="btn btn--ghost btn--sm nav-admin">
-								Admin
+								{t("nav.admin")}
 							</a>
 						)
 					}
@@ -260,7 +298,7 @@ const year = new Date().getFullYear();
 		<footer class="site-footer band">
 			<div class="frame site-footer__grid">
 				<div class="site-footer__brand">
-					<a href="/" class="brand">
+					<a href={homePath} class="brand">
 						{
 							siteLogo ? (
 								<img
@@ -286,7 +324,7 @@ const year = new Date().getFullYear();
 					menuItems.length > 0 && (
 						<nav class="site-footer__col" aria-labelledby="footer-navigate">
 							<h2 id="footer-navigate" class="eyebrow">
-								Navigate
+								{t("footer.navigate")}
 							</h2>
 							<ul class="site-footer__links">
 								{menuItems.map((item) => (
@@ -309,10 +347,10 @@ const year = new Date().getFullYear();
 					)
 				}
 				<div class="site-footer__col">
-					<h2 class="eyebrow">Connect</h2>
+					<h2 class="eyebrow">{t("footer.connect")}</h2>
 					<ul class="site-footer__links">
 						<li>
-							<a href="/rss.xml">
+							<a href={rssPath}>
 								<svg
 									viewBox="0 0 24 24"
 									fill="none"
@@ -327,27 +365,47 @@ const year = new Date().getFullYear();
 										cy="19"
 										r="1"></circle></svg
 								>
-								RSS feed
+								{t("footer.rss")}
 							</a>
 						</li>
 					</ul>
 				</div>
 				<div class="site-footer__col site-footer__widgets">
-					<WidgetArea name="footer" />
+					<WidgetArea name={widgetAreaName(locale, "footer")} />
 				</div>
 			</div>
 			<div class="band site-footer__bottom">
 				<div class="frame site-footer__bottom-inner">
 					<p class="site-footer__meta">
-						{`© ${year} ${siteTitle}.`} Powered by{" "}
+						{`© ${year} ${siteTitle}.`} {t("footer.poweredBy")}{" "}
 						<a href="https://emdashcms.com">EmDash</a>
 					</p>
-					<div class="theme-switcher" role="group" aria-label="Color theme">
+					<nav class="lang-switcher" aria-label={t("footer.language")}>
+						<ul>
+							{languages.map((language) => (
+								<li>
+									<a
+										href={language.href}
+										lang={language.code}
+										hreflang={language.code}
+										aria-current={language.current ? "true" : undefined}
+									>
+										{language.name}
+									</a>
+								</li>
+							))}
+						</ul>
+					</nav>
+					<div
+						class="theme-switcher"
+						role="group"
+						aria-label={t("theme.label")}
+					>
 						<button
 							type="button"
 							class="theme-btn"
 							data-theme="light"
-							aria-label="Light"
+							aria-label={t("theme.light")}
 						>
 							<svg
 								viewBox="0 0 24 24"
@@ -366,7 +424,7 @@ const year = new Date().getFullYear();
 							type="button"
 							class="theme-btn"
 							data-theme="dark"
-							aria-label="Dark"
+							aria-label={t("theme.dark")}
 						>
 							<svg
 								viewBox="0 0 24 24"
@@ -385,7 +443,7 @@ const year = new Date().getFullYear();
 							type="button"
 							class="theme-btn"
 							data-theme="system"
-							aria-label="System"
+							aria-label={t("theme.system")}
 						>
 							<svg
 								viewBox="0 0 24 24"
@@ -1370,6 +1428,29 @@ const year = new Date().getFullYear();
 
 			.site-footer__meta a {
 				color: var(--color-text-secondary);
+			}
+
+			.lang-switcher {
+				margin-inline-start: auto;
+			}
+
+			.lang-switcher ul {
+				display: flex;
+				flex-wrap: wrap;
+				gap: var(--spacing-1) var(--spacing-4);
+				list-style: none;
+			}
+
+			.lang-switcher a {
+				font-size: var(--font-size-xs);
+				color: var(--color-muted);
+				text-decoration: none;
+				transition: color var(--transition-fast);
+			}
+
+			.lang-switcher a:hover,
+			.lang-switcher a[aria-current="true"] {
+				color: var(--color-text);
 			}
 
 			.theme-switcher {

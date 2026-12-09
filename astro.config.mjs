@@ -8,6 +8,17 @@ import { Features } from "lightningcss";
 export default defineConfig({
 	output: "server",
 	adapter: cloudflare(),
+	// English is served unprefixed (/posts/...), French and Japanese under
+	// /fr/ and /ja/. EmDash reads the same block for its locale list. Do not
+	// prefix the default locale: that breaks the admin at /_emdash/admin.
+	// A /fr/ or /ja/ URL has no page file of its own: Astro rewrites it to the
+	// unprefixed page, which renders in Astro.currentLocale.
+	i18n: {
+		defaultLocale: "en",
+		locales: ["en", "fr", "ja"],
+		fallback: { fr: "en", ja: "en" },
+		routing: { fallbackType: "rewrite" },
+	},
 	image: {
 		layout: "constrained",
 		responsiveStyles: true,

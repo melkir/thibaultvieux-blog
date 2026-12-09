@@ -6,12 +6,23 @@ import {
 	getSeoMeta,
 	decodeSlug,
 	getSiteSettings,
+	getTranslations,
 } from "emdash";
 import { Image, PortableText, WidgetArea } from "emdash/ui";
 import { Comments, CommentForm } from "emdash/ui/comments";
 import Base from "../../layouts/Base.astro";
 import Byline from "../../components/Byline.astro";
 import PostCard from "../../components/PostCard.astro";
+import CodeBlock from "../../components/CodeBlock.astro";
+import {
+	isLocale,
+	localePath,
+	requestPath,
+	resolveLocale,
+	useTranslations,
+	widgetAreaName,
+	type Locale,
+} from "../../utils/i18n";
 import { formatDate } from "../../utils/locale";
 import { getReadingTime } from "../../utils/reading-time";
 import { resolveBlogSiteIdentity } from "../../utils/site-identity";
@@ -23,7 +34,18 @@ if (!slug) {
 	return Astro.rewrite("/404");
 }
 
-const { entry: post, error, cacheHint } = await getEmDashEntry("posts", slug);
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const postsPath = localePath(locale, "/posts");
+
+// Without a translation in this locale, EmDash falls back to the default
+// locale's entry with the same slug and reports it in `fallbackLocale`.
+const {
+	entry: post,
+	error,
+	cacheHint,
+	fallbackLocale,
+} = await getEmDashEntry("posts", slug, { locale });
 if (error) throw error;
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
@@ -59,7 +81,7 @@ const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
 const seo = getSeoMeta(post, {
 	siteTitle,
 	siteUrl: Astro.url.origin,
-	path: Astro.url.pathname.replace(/\/$/, ""),
+	path: requestPath(Astro),
 	defaultOgImage: featuredImageUrl,
 });
 
@@ -76,6 +98,7 @@ const tags = post.data.terms?.tag ?? [];
 // Fetch a few extra recent posts in case the current post is among them.
 const { entries: recentPosts, cacheHint: recentPostsCacheHint } =
 	await getEmDashCollection("posts", {
+		locale,
 		orderBy: { published_at: "desc" },
 		limit: 4,
 	});
@@ -88,6 +111,7 @@ const otherTagsByEntry = await getTermsForEntries(
 	"posts",
 	otherPosts.map((p) => p.data.id),
 	"tag",
+	{ locale },
 );
 const otherPostsWithTags = otherPosts.map((p) => ({
 	post: p,
@@ -98,7 +122,26 @@ const otherPostsWithTags = otherPosts.map((p) => ({
 }));
 
 const publishedAt = post.data.publishedAt ?? null;
-const publishDate = publishedAt ? formatDate(publishedAt, "long") : null;
+const publishDate = publishedAt
+	? formatDate(publishedAt, "long", locale)
+	: null;
+
+// Where the language switcher sends each locale: the published translation of
+// this post, which may have its own slug.
+const { translations } = await getTranslations("posts", post.data.id);
+const alternates: Partial<Record<Locale, string>> = {};
+for (const translation of translations) {
+	if (
+		translation.status === "published" &&
+		translation.slug &&
+		isLocale(translation.locale)
+	) {
+		alternates[translation.locale] = localePath(
+			translation.locale,
+			`/posts/${translation.slug}`,
+		);
+	}
+}
 
 // The script below builds the table of contents and has the final say; this
 // guess keeps the sidebar from shifting when the page loads.
@@ -121,12 +164,14 @@ const hasHeadings = (post.data.content ?? []).some(
 	publishedTime={post.data.publishedAt?.toISOString() ?? null}
 	modifiedTime={post.data.updatedAt.toISOString()}
 	content={{ collection: "posts", id: post.data.id, slug }}
+	alternates={alternates}
+	alternatesFallback="/posts"
 >
 	<article class="post">
 		<header class="intro post-header">
 			<div class="frame">
 				<div class="post-header__inner">
-					<a href="/posts" class="arrow-link back-link">
+					<a href={postsPath} class="arrow-link back-link">
 						<svg
 							viewBox="0 0 24 24"
 							fill="none"
@@ -139,15 +184,23 @@ const hasHeadings = (post.data.content ?? []).some(
 							<path d="M19 12H5"></path>
 							<path d="m12 19-7-7 7-7"></path>
 						</svg>
-						All posts
+						{t("posts.all")}
 					</a>
 					{
+						fallbackLocale && (
+							<p class="post-header__notice">{t("post.untranslated")}</p>
+						)
+					}
+					{
 						tags.length > 0 && (
-							<ul class="chips post-header__tags" aria-label="Tags">
-								{tags.map((t) => (
+							<ul class="chips post-header__tags" aria-label={t("post.tags")}>
+								{tags.map((tag) => (
 									<li>
-										<a href={`/tag/${t.slug}`} class="chip">
-											{t.label}
+										<a
+											href={localePath(locale, `/tag/${tag.slug}`)}
+											class="chip"
+										>
+											{tag.label}
 										</a>
 									</li>
 								))}
@@ -174,7 +227,7 @@ const hasHeadings = (post.data.content ?? []).some(
 									</time>
 								)
 							}
-							<span>{readingTime} min read</span>
+							<span>{t("post.minRead", { n: readingTime })}</span>
 						</p>
 					</div>
 				</div>
@@ -205,7 +258,7 @@ const hasHeadings = (post.data.content ?? []).some(
 							bylines.length > 0 && (
 								<div class="post-fact">
 									<dt class="eyebrow">
-										{bylines.length === 1 ? "Author" : "Authors"}
+										{bylines.length === 1 ? t("post.author") : t("post.authors")}
 									</dt>
 									<dd>
 										<Byline bylines={bylines} layout="list" />
@@ -216,7 +269,7 @@ const hasHeadings = (post.data.content ?? []).some(
 						{
 							publishedAt && (
 								<div class="post-fact">
-									<dt class="eyebrow">Published</dt>
+									<dt class="eyebrow">{t("post.published")}</dt>
 									<dd>
 										<time datetime={publishedAt.toISOString()}>
 											{publishDate}
@@ -226,19 +279,22 @@ const hasHeadings = (post.data.content ?? []).some(
 							)
 						}
 						<div class="post-fact">
-							<dt class="eyebrow">Reading time</dt>
-							<dd>{readingTime} min</dd>
+							<dt class="eyebrow">{t("post.readingTime")}</dt>
+							<dd>{t("post.min", { n: readingTime })}</dd>
 						</div>
 					</dl>
 				</div>
 
 				<div class="post-main">
 					<div class="prose" data-post-content>
-						<PortableText value={post.data.content} />
+						<PortableText
+							value={post.data.content}
+							components={{ type: { code: CodeBlock } }}
+						/>
 					</div>
 
 					<section class="post-comments" aria-labelledby="comments-title">
-						<h2 id="comments-title" class="eyebrow">Discussion</h2>
+						<h2 id="comments-title" class="eyebrow">{t("post.discussion")}</h2>
 						<Comments collection="posts" contentId={post.data.id} threaded />
 						<CommentForm collection="posts" contentId={post.data.id} />
 					</section>
@@ -251,13 +307,13 @@ const hasHeadings = (post.data.content ?? []).some(
 						hidden={!hasHeadings}
 						data-toc
 					>
-						<h2 id="toc-title" class="eyebrow">On this page</h2>
+						<h2 id="toc-title" class="eyebrow">{t("post.onThisPage")}</h2>
 						<ol class="toc__list" data-toc-list></ol>
 					</nav>
 
 					<aside class="post-widgets" aria-labelledby="widgets-title">
-						<h2 id="widgets-title" class="sr-only">More from the blog</h2>
-						<WidgetArea name="sidebar" />
+						<h2 id="widgets-title" class="sr-only">{t("post.more")}</h2>
+						<WidgetArea name={widgetAreaName(locale, "sidebar")} />
 					</aside>
 				</div>
 			</div>
@@ -270,10 +326,10 @@ const hasHeadings = (post.data.content ?? []).some(
 				<div class="frame related">
 					<div class="section-head">
 						<h2 id="continue-reading" class="section-head__title">
-							Continue reading
+							{t("post.continue")}
 						</h2>
-						<a href="/posts" class="arrow-link">
-							All posts
+						<a href={postsPath} class="arrow-link">
+							{t("posts.all")}
 							<svg
 								viewBox="0 0 24 24"
 								fill="none"
@@ -392,6 +448,12 @@ const hasHeadings = (post.data.content ?? []).some(
 
 	.post-header__tags {
 		margin-block-end: var(--spacing-5);
+	}
+
+	.post-header__notice {
+		margin-block-end: var(--spacing-5);
+		font-size: var(--font-size-sm);
+		color: var(--color-muted);
 	}
 
 	.post-header__lead {

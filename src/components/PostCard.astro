@@ -2,8 +2,9 @@
 import type { ContentEntry, InferCollectionData } from "emdash";
 import { Image } from "emdash/ui";
 import Byline from "./Byline.astro";
+import { localePath, resolveLocale, useTranslations } from "../utils/i18n";
 import { formatDate } from "../utils/locale";
-import { formatReadingTime, getReadingTime } from "../utils/reading-time";
+import { getReadingTime } from "../utils/reading-time";
 
 interface Props {
 	post: ContentEntry<InferCollectionData<"posts">>;
@@ -23,12 +24,18 @@ const {
 	priority = false,
 } = Astro.props;
 
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+
 const Heading = `h${headingLevel}` as const;
-const href = `/posts/${post.id}`;
-const titleId = `post-${variant}-${post.id}`;
-const title = post.data.title || "Untitled";
+// post.id carries the locale prefix for a translation (fr/my-post), so the
+// link is built from the bare slug.
+const slug = post.data.slug ?? post.id;
+const href = localePath(locale, `/posts/${slug}`);
+const titleId = `post-${variant}-${slug}`;
+const title = post.data.title || t("post.untitled");
 const publishedAt = post.data.publishedAt ?? null;
-const readingTime = formatReadingTime(getReadingTime(post.data.content));
+const readingTime = t("post.minRead", { n: getReadingTime(post.data.content) });
 const bylines = post.data.bylines ?? [];
 const visibleTags = tags.slice(0, variant === "card" ? 2 : 3);
 
@@ -61,7 +68,7 @@ const sizes = {
 				{
 					publishedAt && (
 						<time datetime={publishedAt.toISOString()}>
-							{formatDate(publishedAt, "short")}
+							{formatDate(publishedAt, "short", locale)}
 						</time>
 					)
 				}
@@ -80,7 +87,7 @@ const sizes = {
 			{
 				variant === "feature" && (
 					<span class="post__cta arrow-link" aria-hidden="true">
-						Read article
+						{t("post.readArticle")}
 						<svg
 							viewBox="0 0 24 24"
 							fill="none"
@@ -105,10 +112,10 @@ const sizes = {
 						size={variant === "feature" ? "sm" : "xs"}
 					/>
 					{visibleTags.length > 0 && (
-						<ul class="chips post__tags" aria-label="Tags">
+						<ul class="chips post__tags" aria-label={t("post.tags")}>
 							{visibleTags.map((tag) => (
 								<li>
-									<a href={`/tag/${tag.slug}`} class="chip">
+									<a href={localePath(locale, `/tag/${tag.slug}`)} class="chip">
 										{tag.label}
 									</a>
 								</li>
