@@ -90,7 +90,7 @@ const menuItems = menu?.items ?? [];
 
 // Pages without their own image (home, lists, search) share the blog's card,
 // so link previews on X, Slack etc. show a large image instead of a placeholder.
-const shareImage = image ?? new URL("/og.png", Astro.url).href;
+const shareImage = image ?? new URL("/og.png?v=0e9d3fd2", Astro.url).href;
 
 // Build public page context for plugin contributions
 // SEO data is passed here and rendered securely by EmDashHead
