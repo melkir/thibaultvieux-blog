@@ -11,7 +11,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "astro build && wrangler deploy",
+    "deploy": "astro build && wrangler deploy && bun run purge",
+    "purge": "CLOUDFLARE_ACCOUNT_ID=27545095cf091397123f110c37709faf cf cache purge --zone cddc301a094071cd47c6d95eaf172ead --force --body '{\"hosts\":[\"blog.thibaultvieux.com\"]}'",
     "typecheck": "astro check"
   },
   "dependencies": {

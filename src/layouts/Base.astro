@@ -737,11 +737,17 @@ const year = new Date().getFullYear();
 					font-weight: 500;
 					text-decoration: none;
 					translate: 0 calc(-100% - var(--spacing-4));
-					transition: translate var(--transition-fast);
+					/* Transparent too: in-app browsers (LINE, Instagram) draw the page
+					   under the status bar, where a link moved above the top still shows. */
+					opacity: 0;
+					transition:
+						translate var(--transition-fast),
+						opacity var(--transition-fast);
 				}
 
 				.skip-link:focus-visible {
 					translate: 0 0;
+					opacity: 1;
 				}
 
 				/* Content frame: aligned with the rails */
