@@ -1,4 +1,5 @@
 import cloudflare from "@astrojs/cloudflare";
+import { cacheCloudflare } from "@astrojs/cloudflare/cache";
 import react from "@astrojs/react";
 import { d1, r2 } from "@emdash-cms/cloudflare";
 import { defineConfig, fontProviders } from "astro/config";
@@ -8,6 +9,12 @@ import { Features } from "lightningcss";
 export default defineConfig({
 	output: "server",
 	adapter: cloudflare(),
+	// Workers Cache serves public pages, feeds and media without running the
+	// Worker. EmDash purges the matching tags when a post is published,
+	// unpublished, scheduled or deleted, or an image is replaced, so a change
+	// shows up straight away. Pages and the feeds set their own tags and
+	// lifetimes; signed-in and preview responses are never stored.
+	cache: { provider: cacheCloudflare() },
 	// English is served unprefixed (/posts/...), French and Japanese under
 	// /fr/ and /ja/. EmDash reads the same block for its locale list. Do not
 	// prefix the default locale: that breaks the admin at /_emdash/admin.

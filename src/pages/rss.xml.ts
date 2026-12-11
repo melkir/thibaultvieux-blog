@@ -10,7 +10,14 @@ import type { APIRoute } from "astro";
 import { getSiteSettings } from "emdash";
 
 import { localePath, localizedTagline } from "../utils/i18n";
-import { FEED_HEADERS, feedAlternates, feedLocale, feedPreflight, listPosts } from "../utils/post-feed";
+import {
+	cacheFeed,
+	FEED_HEADERS,
+	feedAlternates,
+	feedLocale,
+	feedPreflight,
+	listPosts,
+} from "../utils/post-feed";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
 
 export const prerender = false;
@@ -23,7 +30,8 @@ export const GET: APIRoute = async (context) => {
 	const identity = resolveBlogSiteIdentity(await getSiteSettings());
 	const siteTitle = identity.siteTitle;
 	const siteTagline = localizedTagline(locale, identity.siteTagline);
-	const { posts } = await listPosts(context, locale, { limit: 20 });
+	const { posts, cacheHint } = await listPosts(context, locale, { limit: 20 });
+	cacheFeed(context, cacheHint);
 
 	const items = posts
 		.map((post) => {

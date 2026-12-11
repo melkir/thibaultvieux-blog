@@ -31,7 +31,7 @@ There is one set of page files in `src/pages`. A `/fr/…` or `/ja/…` request 
 5. Pick a category, tags and a byline in the sidebar.
 6. Select **Publish**.
 
-The post is live at `/posts/<slug>` straight away, and in `/rss.xml` and `/api/posts.json` within five minutes, which is how long those two are cached.
+The post is live at `/posts/<slug>`, in `/rss.xml` and in `/api/posts.json` straight away: publishing purges the cached copies (see [Caching](#caching)).
 
 ## Translate a post
 
@@ -59,7 +59,7 @@ To add a language, add it to `i18n.locales` in `astro.config.mjs` and to `LOCALE
 
 ## Feeds for other sites
 
-Both feeds are public: no token, no cookie. They send `Access-Control-Allow-Origin: *`, so a browser on another origin can read them, and a server-side `fetch` works the same way. Both are cached for five minutes (`Cache-Control: public, max-age=300`).
+Both feeds are public: no token, no cookie. They send `Access-Control-Allow-Origin: *`, so a browser on another origin can read them, and a server-side `fetch` works the same way. Cloudflare keeps them for a day and drops them as soon as a post is published, unpublished or deleted, so readers never need to poll or receive a webhook. Browsers keep them for five minutes (`Cache-Control: public, max-age=300`).
 
 ### JSON
 
@@ -199,6 +199,20 @@ Worker secrets, set with `bunx wrangler secret put <NAME>` and never committed:
 | `SETUP_KEY` | Unlocks the setup wizard. See below. Delete it once you have an admin account. |
 
 The Worker is about 6 MB compressed, which is over the 3 MB limit of the Workers Free plan, so the account needs Workers Paid.
+
+## Caching
+
+The Worker runs behind [Workers Cache](https://developers.cloudflare.com/workers/cache/), turned on by `cache: { provider: cacheCloudflare() }` in `astro.config.mjs` (the build writes `"cache": { "enabled": true }` into the deployed Wrangler config). A cached page, feed or image is served without running the Worker or reading D1 and R2.
+
+| What | Kept for | Dropped early when |
+|---|---|---|
+| Pages | 2 hours (Cloudflare's default for a cache hint without a lifetime) | A post or page on it is published, unpublished, scheduled or deleted; settings, menus, categories or tags change |
+| `/api/posts.json`, `/rss.xml` | 1 day, then served stale for up to 7 days while refreshing | A post is published, unpublished, scheduled or deleted; a category, tag or the settings change |
+| Media files under `/_emdash/api/media/file/` | 1 year | The image is replaced or deleted |
+
+EmDash does the dropping itself (`cache.purge` on the tags each response carries), so there is no webhook to configure. Byline renames purge nothing and show up when the entry expires. Responses for a signed-in user and preview links are never stored. Each deploy starts with an empty cache, because the Worker version is part of the cache key.
+
+Purges are limited to 5 a minute (burst 25) on the Free plan. A purge that is refused fails silently, and the old copy stays until it expires, so after a bulk edit of many posts, wait a minute and save the last one again.
 
 ## The admin and the setup lock
 

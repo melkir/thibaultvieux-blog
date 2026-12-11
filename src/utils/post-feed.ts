@@ -94,15 +94,17 @@ function resolveCover(
 	};
 }
 
+type CollectionCacheHint = Awaited<ReturnType<typeof getEmDashCollection>>["cacheHint"];
+
 export async function listPosts(
 	context: Pick<APIContext, "url" | "site" | "locals">,
 	locale: Locale,
 	options: { limit?: number; cursor?: string } = {},
-): Promise<PostList> {
+): Promise<PostList & { cacheHint: CollectionCacheHint }> {
 	const origin = (context.site ?? new URL(context.url.origin)).origin;
 	const publicMediaUrl = context.locals.emdash?.getPublicMediaUrl?.bind(context.locals.emdash);
 
-	const { entries, nextCursor } = await getEmDashCollection("posts", {
+	const { entries, nextCursor, cacheHint } = await getEmDashCollection("posts", {
 		locale,
 		orderBy: { published_at: "desc" },
 		limit: options.limit ?? FEED_DEFAULT_LIMIT,
@@ -134,7 +136,7 @@ export async function listPosts(
 		});
 	}
 
-	return { locale, posts, nextCursor: nextCursor ?? null };
+	return { locale, posts, nextCursor: nextCursor ?? null, cacheHint };
 }
 
 /** URL of the same feed in every locale, keyed by locale. */
@@ -152,6 +154,26 @@ export const FEED_HEADERS = {
 	"Access-Control-Allow-Origin": "*",
 	"Cache-Control": "public, max-age=300, s-maxage=300, stale-while-revalidate=86400",
 } as const;
+
+/**
+ * Keeps a feed in Cloudflare's cache for a day. EmDash purges it sooner on
+ * the tags below: `posts` when a post is published, unpublished, scheduled or
+ * deleted, the taxonomy tags when a category or tag is renamed, and
+ * `emdash:settings` for the RSS title. Byline renames purge nothing, so they
+ * show up within the day.
+ */
+export function cacheFeed(
+	context: Pick<APIContext, "cache">,
+	cacheHint: CollectionCacheHint,
+): void {
+	if (!context.cache?.enabled) return;
+	context.cache.set({
+		maxAge: 86_400,
+		swr: 604_800,
+		tags: ["posts", "emdash:taxonomy:category", "emdash:taxonomy:tag", "emdash:settings"],
+	});
+	context.cache.set(cacheHint);
+}
 
 export function feedPreflight(): Response {
 	return new Response(null, {

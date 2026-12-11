@@ -13,6 +13,7 @@ import type { APIRoute } from "astro";
 
 import { LOCALES } from "../../utils/i18n";
 import {
+	cacheFeed,
 	FEED_DEFAULT_LIMIT,
 	FEED_HEADERS,
 	FEED_MAX_LIMIT,
@@ -53,6 +54,7 @@ export const GET: APIRoute = async (context) => {
 		cursor: params.get("cursor") || undefined,
 	});
 	const origin = (context.site ?? new URL(context.url.origin)).origin;
+	cacheFeed(context, list.cacheHint);
 
 	return json({
 		locale: list.locale,
