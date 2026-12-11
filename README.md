@@ -167,6 +167,10 @@ bunx wrangler d1 execute thibaultvieux-blog --local --file scripts/post-seed.sql
 | `bun run build` | Production build into `dist/` |
 | `bun run deploy` | Build, then `wrangler deploy` |
 
+CI (`.github/workflows/ci.yml`) validates the seed, typechecks, builds and dry-runs `wrangler deploy` on every pull request and push to `main`. It installs the Node major in `.node-version` and the Bun version in `package.json`'s `packageManager`.
+
+[Renovate](https://docs.renovatebot.com/) (`renovate.json`) opens dependency PRs on Monday mornings (Tokyo time) and merges minor and patch updates once CI passes. Major updates and the `emdash` group wait for a person. Merging does not deploy: run `bun run deploy` to ship an update.
+
 `.env` holds `EMDASH_ENCRYPTION_KEY` for local development. It is gitignored. Copy `.env.example` and generate a key if you don't have one.
 
 ## Deploy

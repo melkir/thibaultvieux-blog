@@ -3,6 +3,7 @@
   "version": "0.0.3",
   "private": true,
   "type": "module",
+  "packageManager": "bun@1.4.4",
   "emdash": {
     "label": "Blog",
     "seed": "seed/seed.json"
@@ -18,13 +19,13 @@
   "dependencies": {
     "@astrojs/cloudflare": "^14.3.1",
     "@astrojs/react": "^7.0.0",
-    "@emdash-cms/cloudflare": "^1.7.0",
+    "@emdash-cms/cloudflare": "1.7.1",
     "@shikijs/core": "^4.6.1",
     "@shikijs/engine-javascript": "^4.6.1",
     "@shikijs/langs": "^4.6.1",
     "@shikijs/themes": "^4.6.1",
     "astro": "^7.3.2",
-    "emdash": "^1.7.0",
+    "emdash": "1.7.1",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
