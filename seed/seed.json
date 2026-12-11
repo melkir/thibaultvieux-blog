@@ -317,11 +317,6 @@
 			"widgets": [
 				{
 					"type": "component",
-					"componentId": "core:search",
-					"title": "Search"
-				},
-				{
-					"type": "component",
 					"componentId": "core:categories",
 					"title": "Categories"
 				},
@@ -337,15 +332,6 @@
 					"props": {
 						"count": 5,
 						"showDate": true
-					}
-				},
-				{
-					"type": "component",
-					"componentId": "core:archives",
-					"title": "Archives",
-					"props": {
-						"type": "monthly",
-						"limit": 6
 					}
 				}
 			]
@@ -384,11 +370,6 @@
 			"widgets": [
 				{
 					"type": "component",
-					"componentId": "core:search",
-					"title": "Recherche"
-				},
-				{
-					"type": "component",
 					"componentId": "core:categories",
 					"title": "Catégories"
 				},
@@ -404,15 +385,6 @@
 					"props": {
 						"count": 5,
 						"showDate": true
-					}
-				},
-				{
-					"type": "component",
-					"componentId": "core:archives",
-					"title": "Archives",
-					"props": {
-						"type": "monthly",
-						"limit": 6
 					}
 				}
 			]
@@ -451,11 +423,6 @@
 			"widgets": [
 				{
 					"type": "component",
-					"componentId": "core:search",
-					"title": "検索"
-				},
-				{
-					"type": "component",
 					"componentId": "core:categories",
 					"title": "カテゴリー"
 				},
@@ -471,15 +438,6 @@
 					"props": {
 						"count": 5,
 						"showDate": true
-					}
-				},
-				{
-					"type": "component",
-					"componentId": "core:archives",
-					"title": "アーカイブ",
-					"props": {
-						"type": "monthly",
-						"limit": 6
 					}
 				}
 			]

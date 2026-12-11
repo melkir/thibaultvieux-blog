@@ -40,12 +40,13 @@ const postsPath = localePath(locale, "/posts");
 
 // Without a translation in this locale, EmDash falls back to the default
 // locale's entry with the same slug and reports it in `fallbackLocale`.
-const {
-	entry: post,
-	error,
-	cacheHint,
-	fallbackLocale,
-} = await getEmDashEntry("posts", slug, { locale });
+// Reads that do not depend on each other start together: each wait on the
+// database is a round trip.
+const [{ entry: post, error, cacheHint, fallbackLocale }, settings] =
+	await Promise.all([
+		getEmDashEntry("posts", slug, { locale }),
+		getSiteSettings(),
+	]);
 if (error) throw error;
 if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
@@ -75,7 +76,7 @@ function getImageUrl(img: unknown): string | undefined {
 	return undefined;
 }
 const featuredImageUrl = getImageUrl(post.data.featured_image);
-const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
+const { siteTitle } = resolveBlogSiteIdentity(settings);
 
 // Generate SEO meta from content
 const seo = getSeoMeta(post, {
@@ -96,12 +97,17 @@ const readingTime = getReadingTime(post.data.content);
 const tags = post.data.terms?.tag ?? [];
 
 // Fetch a few extra recent posts in case the current post is among them.
-const { entries: recentPosts, cacheHint: recentPostsCacheHint } =
-	await getEmDashCollection("posts", {
+const [
+	{ entries: recentPosts, cacheHint: recentPostsCacheHint },
+	{ translations },
+] = await Promise.all([
+	getEmDashCollection("posts", {
 		locale,
 		orderBy: { published_at: "desc" },
 		limit: 4,
-	});
+	}),
+	getTranslations("posts", post.data.id),
+]);
 if (Astro.cache?.enabled) Astro.cache.set(recentPostsCacheHint);
 const otherPosts = recentPosts.filter((p) => p.id !== post.id).slice(0, 3);
 
@@ -128,7 +134,6 @@ const publishDate = publishedAt
 
 // Where the language switcher sends each locale: the published translation of
 // this post, which may have its own slug.
-const { translations } = await getTranslations("posts", post.data.id);
 const alternates: Partial<Record<Locale, string>> = {};
 for (const translation of translations) {
 	if (
