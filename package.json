@@ -12,9 +12,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "astro build && wrangler deploy && bun run purge",
+    "deploy": "cf deploy && bun run purge",
     "purge": "CLOUDFLARE_ACCOUNT_ID=27545095cf091397123f110c37709faf cf cache purge --zone cddc301a094071cd47c6d95eaf172ead --force --body '{\"hosts\":[\"blog.thibaultvieux.com\"]}'",
-    "typecheck": "astro check"
+    "typecheck": "astro check",
+    "types": "cf workers types"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.0",
@@ -33,7 +34,6 @@
     "@astrojs/check": "^0.9.10",
     "@cloudflare/workers-types": "^5.20260820.1",
     "cf": "^1.1.0",
-    "lightningcss": "^1.33.0",
-    "wrangler": "^4.125.0"
+    "lightningcss": "^1.33.0"
   }
 }

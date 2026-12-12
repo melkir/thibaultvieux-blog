@@ -6,8 +6,9 @@ uploads
 data.db
 data.db-*
 .wrangler
+.cloudflare
 
-# Environment / Wrangler secrets
+# Environment / Worker secrets
 .env
 .env.*
 !.env.example

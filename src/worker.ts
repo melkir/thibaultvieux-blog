@@ -20,7 +20,7 @@ export { EmDashRoom, EmDashRoomSite, PluginBridge };
  *
  * Opening that link stores the key in a cookie for the rest of the wizard.
  * Once an administrator exists EmDash refuses setup on its own, and the
- * secret can be deleted (`wrangler secret delete SETUP_KEY`). Without the
+ * secret can be deleted (`cf workers secrets delete SETUP_KEY --worker thibaultvieux-blog`). Without the
  * secret the wizard is closed to everyone, which is the safe default.
  *
  * `astro dev` skips the lock so local setup needs no key.
