@@ -154,7 +154,7 @@ bun install
 bun dev
 ```
 
-`bun dev` runs the site at http://localhost:4321 against a local D1 database and R2 bucket in `.cloudflare/state/`. (Before the move to `cf`, local data lived in `.wrangler/state/`; copy `.wrangler/state/v3` to `.cloudflare/state/v3` to keep it.) On a fresh checkout, open http://localhost:4321/_emdash/api/setup/dev-bypass?content=1 once: it applies `seed/seed.json`, including the first post in three languages, and signs you in as a development admin. Then run the same fixes production got:
+`bun dev` runs the site at http://localhost:4321 against a local D1 database and R2 bucket in `.cloudflare/state/`. On a fresh checkout, open http://localhost:4321/_emdash/api/setup/dev-bypass?content=1 once: it applies `seed/seed.json`, including the first post in three languages, and signs you in as a development admin. Then run the same fixes production got:
 
 ```bash
 npx cf d1 raw 821d61fd-cffc-4683-8729-9c4e53103caf --local --sql "$(cat scripts/post-seed.sql)"

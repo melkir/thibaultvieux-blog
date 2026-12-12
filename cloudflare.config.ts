@@ -26,8 +26,7 @@ export default defineConfig({
 				id: "821d61fd-cffc-4683-8729-9c4e53103caf",
 			}),
 			MEDIA: bindings.r2({ name: "thibaultvieux-blog-media" }),
-			// Astro sessions. Wrangler created this namespace on the first deploy;
-			// pinned so `cf deploy` keeps it instead of provisioning a new one.
+			// Astro sessions
 			SESSION: bindings.kv({ id: "c94daa5ee7634533a3ca54387d3b800d" }),
 			// Co-editing rooms, one Durable Object per entry being edited.
 			// EmDash looks the namespace up by this binding name.

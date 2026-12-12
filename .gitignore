@@ -5,7 +5,6 @@ dist
 uploads
 data.db
 data.db-*
-.wrangler
 .cloudflare
 
 # Environment / Worker secrets
