@@ -39,6 +39,6 @@ jobs:
         run: bun run build
 
       # Check that cf accepts the build `bun run deploy` uploads. The dry run builds again, needs no
-      # Cloudflare credentials and uploads nothing. cf runs on Node.js, not Bun.
+      # Cloudflare credentials and uploads nothing. bunx runs cf on Node.js, as cf requires.
       - name: Check the Worker deploys
-        run: npx cf deploy --dry-run
+        run: bunx cf deploy --dry-run

@@ -1,7 +1,7 @@
 -- One-off fixes applied right after the seed, for what a seed file cannot express.
 -- Safe to run more than once.
 --
---   npx cf d1 raw 821d61fd-cffc-4683-8729-9c4e53103caf --sql "$(cat scripts/post-seed.sql)"
+--   bunx cf d1 raw 821d61fd-cffc-4683-8729-9c4e53103caf --sql "$(cat scripts/post-seed.sql)"
 --
 -- (add --local for the `astro dev` database)
 
