@@ -154,20 +154,21 @@ bun install
 bun dev
 ```
 
-`bun dev` runs the site at http://localhost:4321 against a local D1 database and R2 bucket in `.wrangler/`. On a fresh checkout, open http://localhost:4321/_emdash/api/setup/dev-bypass?content=1 once: it applies `seed/seed.json`, including the first post in three languages, and signs you in as a development admin. Then run the same fixes production got:
+`bun dev` runs the site at http://localhost:4321 against a local D1 database and R2 bucket in `.cloudflare/state/`. On a fresh checkout, open http://localhost:4321/_emdash/api/setup/dev-bypass?content=1 once: it applies `seed/seed.json`, including the first post in three languages, and signs you in as a development admin. Then run the same fixes production got:
 
 ```bash
-bunx wrangler d1 execute thibaultvieux-blog --local --file scripts/post-seed.sql
+npx cf d1 raw 821d61fd-cffc-4683-8729-9c4e53103caf --local --sql "$(cat scripts/post-seed.sql)"
 ```
 
 | Command | What it does |
 |---|---|
 | `bun dev` | Development server |
 | `bun run typecheck` | `astro check` |
-| `bun run build` | Production build into `dist/` |
-| `bun run deploy` | Build, then `wrangler deploy` |
+| `bun run build` | Production build into `.cloudflare/output/` |
+| `bun run deploy` | `cf deploy` (builds, then uploads), then purges the cache |
+| `bun run types` | `cf workers types`: binding types in `.cloudflare/types/` (dev, build and `astro check` also write them) |
 
-CI (`.github/workflows/ci.yml`) validates the seed, typechecks, builds and dry-runs `wrangler deploy` on every pull request and push to `main`. It installs the Node major in `.node-version` and the Bun version in `package.json`'s `packageManager`.
+CI (`.github/workflows/ci.yml`) validates the seed, typechecks, builds and dry-runs `cf deploy` on every pull request and push to `main`. It installs the Node major in `.node-version` and the Bun version in `package.json`'s `packageManager`.
 
 [Renovate](https://docs.renovatebot.com/) (`renovate.json`) opens dependency PRs on Monday mornings (Tokyo time) and merges minor and patch updates once CI passes. Major updates and the `emdash` group wait for a person. Merging does not deploy: run `bun run deploy` to ship an update.
 
@@ -179,11 +180,11 @@ CI (`.github/workflows/ci.yml`) validates the seed, typechecks, builds and dry-r
 bun run deploy
 ```
 
-This builds the site and uploads the Worker `thibaultvieux-blog` to the Cloudflare account in `wrangler.jsonc`. Content and media live in D1 and R2 and are not touched by a deploy.
+This builds the site and uploads the Worker `thibaultvieux-blog` to the Cloudflare account in `cloudflare.config.ts`. Content and media live in D1 and R2 and are not touched by a deploy.
 
-Then it purges Cloudflare's cache for `blog.thibaultvieux.com` (`bun run purge`), because cached pages keep pointing to the previous build's stylesheets and images. The purge uses the [`cf` CLI](https://developers.cloudflare.com/cf-cli/), signed in with `cf auth login`; Wrangler's own login is not allowed to purge. The rest of the `thibaultvieux.com` zone, such as the portfolio, is left alone.
+Then it purges Cloudflare's cache for `blog.thibaultvieux.com` (`bun run purge`), because cached pages keep pointing to the previous build's stylesheets and images. Deploy and purge use the [`cf` CLI](https://developers.cloudflare.com/cf/), signed in with `cf auth login`. `cf` runs on Node.js, not Bun: call it as `npx cf` or the global `cf`, never `bunx cf`. The rest of the `thibaultvieux.com` zone, such as the portfolio, is left alone.
 
-After an EmDash upgrade, pending database migrations run on the first request. Until they finish, pages answer 503 "Database migrations are required"; on the empty database that took about two minutes. To watch them, or to apply them before deploying, run `bunx emdash migrate --status --wrangler-config wrangler.jsonc` with `CLOUDFLARE_API_TOKEN` set (see [core migrations](https://docs.emdashcms.com/deployment/core-migrations/)).
+After an EmDash upgrade, pending database migrations run on the first request. Until they finish, pages answer 503 "Database migrations are required"; on the empty database that took about two minutes. To watch them, or to apply them before deploying, run `bunx emdash migrate --status --d1 821d61fd-cffc-4683-8729-9c4e53103caf --account-id 27545095cf091397123f110c37709faf` with `CLOUDFLARE_API_TOKEN` set (see [core migrations](https://docs.emdashcms.com/deployment/core-migrations/)).
 
 | Resource | Name | Binding |
 |---|---|---|
@@ -191,11 +192,11 @@ After an EmDash upgrade, pending database migrations run on the first request. U
 | Custom domain | `blog.thibaultvieux.com` | |
 | D1 database | `thibaultvieux-blog` (`821d61fd-cffc-4683-8729-9c4e53103caf`) | `DB` |
 | R2 bucket | `thibaultvieux-blog-media` | `MEDIA` |
-| KV namespace | created by Wrangler on the first deploy, for sessions | `SESSION` |
+| KV namespace | `thibaultvieux-blog-session` (`c94daa5ee7634533a3ca54387d3b800d`), for sessions | `SESSION` |
 | Durable Object | `EmDashRoom`, for co-editing | `EMDASH_ROOMS` |
 | Cron Trigger | every minute, for scheduled publishing and maintenance | |
 
-Worker secrets, set with `bunx wrangler secret put <NAME>` and never committed:
+Worker secrets, set with `cf workers secrets update <NAME> --worker thibaultvieux-blog` and never committed:
 
 | Secret | Purpose |
 |---|---|
@@ -206,7 +207,7 @@ The Worker is about 6 MB compressed, which is over the 3 MB limit of the Workers
 
 ## Caching
 
-The Worker runs behind [Workers Cache](https://developers.cloudflare.com/workers/cache/), turned on by `cache: { provider: cacheCloudflare() }` in `astro.config.mjs` (the build writes `"cache": { "enabled": true }` into the deployed Wrangler config). A cached page, feed or image is served without running the Worker or reading D1 and R2.
+The Worker runs behind [Workers Cache](https://developers.cloudflare.com/workers/cache/), turned on by `cache: { provider: cacheCloudflare() }` in `astro.config.mjs` (the adapter adds `cache: { enabled: true }` to the deployed Worker config). A cached page, feed or image is served without running the Worker or reading D1 and R2.
 
 | What | Kept for | Dropped early when |
 |---|---|---|
@@ -227,7 +228,7 @@ EmDash makes whoever finishes the setup wizard the first administrator, and on a
 1. Open `https://blog.thibaultvieux.com/_emdash/admin/setup?setup_key=<SETUP_KEY>`. The key moves into a cookie that lasts an hour.
 2. Follow the wizard: confirm the site title, enter your email, register a passkey. Do this on `blog.thibaultvieux.com`: a passkey only works on the domain that created it.
 3. Add a second passkey from another device under your account settings, so losing one device does not lock you out. Email is not configured, so there is no magic-link recovery.
-4. Delete the key: `bunx wrangler secret delete SETUP_KEY`.
+4. Delete the key: `cf workers secrets delete SETUP_KEY --worker thibaultvieux-blog`.
 
 Once an admin exists, EmDash refuses setup by itself, with or without the key.
 
@@ -235,19 +236,19 @@ Once an admin exists, EmDash refuses setup by itself, with or without the key.
 
 Only needed to recreate the site on an empty account.
 
-1. Enable R2 for the account in the Cloudflare dashboard, then create the resources and put the D1 id in `wrangler.jsonc`:
+1. Enable R2 for the account in the Cloudflare dashboard, then create the resources and put the D1 id in `cloudflare.config.ts` (the sessions KV binding too, or drop its `id` to let `cf deploy` create one):
 
    ```bash
-   bunx wrangler d1 create thibaultvieux-blog
-   bunx wrangler r2 bucket create thibaultvieux-blog-media
+   cf d1 create --name thibaultvieux-blog
+   cf r2 buckets create --name thibaultvieux-blog-media
    ```
 
 2. Deploy, then set the secrets:
 
    ```bash
    bun run deploy
-   bunx wrangler secret put EMDASH_ENCRYPTION_KEY   # paste the value from .env
-   openssl rand -hex 32 | tee .setup-key | bunx wrangler secret put SETUP_KEY
+   cf workers secrets update EMDASH_ENCRYPTION_KEY --worker thibaultvieux-blog   # paste the value from .env
+   openssl rand -hex 32 | tee .setup-key | cf workers secrets update SETUP_KEY --worker thibaultvieux-blog --type secret_text
    ```
 
    `.setup-key` is gitignored.
@@ -265,7 +266,7 @@ Only needed to recreate the site on an empty account.
 4. Fix what a seed file cannot express, the original publication date and the author's French and Japanese bylines:
 
    ```bash
-   bunx wrangler d1 execute thibaultvieux-blog --remote --file scripts/post-seed.sql
+   cf d1 raw <DATABASE_ID> --sql "$(cat scripts/post-seed.sql)"
    ```
 
 5. Create the admin account as described in [The admin and the setup lock](#the-admin-and-the-setup-lock).
@@ -275,7 +276,7 @@ Only needed to recreate the site on an empty account.
 | Path | What it holds |
 |---|---|
 | `astro.config.mjs` | Astro, the EmDash integration, locales, fonts |
-| `wrangler.jsonc` | Worker name, domain, bindings |
+| `cloudflare.config.ts` | Worker name, domain, bindings, secrets |
 | `src/worker.ts` | Worker entry point and the setup lock |
 | `src/layouts/Base.astro` | Page shell: header, footer, language switcher |
 | `src/pages/` | One file per route, shared by all three languages |

@@ -38,7 +38,7 @@ jobs:
       - name: Build
         run: bun run build
 
-      # Check that Wrangler accepts the build `bun run deploy` uploads. The dry run needs no Cloudflare
-      # credentials and uploads nothing.
+      # Check that cf accepts the build `bun run deploy` uploads. The dry run builds again, needs no
+      # Cloudflare credentials and uploads nothing. cf runs on Node.js, not Bun.
       - name: Check the Worker deploys
-        run: bunx wrangler deploy --dry-run
+        run: npx cf deploy --dry-run

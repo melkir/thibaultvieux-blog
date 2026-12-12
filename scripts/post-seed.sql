@@ -1,9 +1,9 @@
 -- One-off fixes applied right after the seed, for what a seed file cannot express.
 -- Safe to run more than once.
 --
---   bunx wrangler d1 execute thibaultvieux-blog --remote --file scripts/post-seed.sql
+--   npx cf d1 raw 821d61fd-cffc-4683-8729-9c4e53103caf --sql "$(cat scripts/post-seed.sql)"
 --
--- (use --local instead of --remote for the `astro dev` database)
+-- (add --local for the `astro dev` database)
 
 -- 1. The seed stamps every entry with the time it is applied. The first post
 --    was originally published on August 12, 2025.
