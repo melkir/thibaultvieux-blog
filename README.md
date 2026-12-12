@@ -157,7 +157,7 @@ bun dev
 `bun dev` runs the site at http://localhost:4321 against a local D1 database and R2 bucket in `.cloudflare/state/`. On a fresh checkout, open http://localhost:4321/_emdash/api/setup/dev-bypass?content=1 once: it applies `seed/seed.json`, including the first post in three languages, and signs you in as a development admin. Then run the same fixes production got:
 
 ```bash
-npx cf d1 raw 821d61fd-cffc-4683-8729-9c4e53103caf --local --sql "$(cat scripts/post-seed.sql)"
+bunx cf d1 raw 821d61fd-cffc-4683-8729-9c4e53103caf --local --sql "$(cat scripts/post-seed.sql)"
 ```
 
 | Command | What it does |
@@ -182,7 +182,7 @@ bun run deploy
 
 This builds the site and uploads the Worker `thibaultvieux-blog` to the Cloudflare account in `cloudflare.config.ts`. Content and media live in D1 and R2 and are not touched by a deploy.
 
-Then it purges Cloudflare's cache for `blog.thibaultvieux.com` (`bun run purge`), because cached pages keep pointing to the previous build's stylesheets and images. Deploy and purge use the [`cf` CLI](https://developers.cloudflare.com/cf/), signed in with `cf auth login`. `cf` runs on Node.js, not Bun: call it as `npx cf` or the global `cf`, never `bunx cf`. The rest of the `thibaultvieux.com` zone, such as the portfolio, is left alone.
+Then it purges Cloudflare's cache for `blog.thibaultvieux.com` (`bun run purge`), because cached pages keep pointing to the previous build's stylesheets and images. Deploy and purge use the [`cf` CLI](https://developers.cloudflare.com/cf/), signed in with `cf auth login`. `cf` runs on Node.js only: `bunx cf` is fine, since `bunx` follows its Node.js shebang, but `bunx --bun cf` fails. The rest of the `thibaultvieux.com` zone, such as the portfolio, is left alone.
 
 After an EmDash upgrade, pending database migrations run on the first request. Until they finish, pages answer 503 "Database migrations are required"; on the empty database that took about two minutes. To watch them, or to apply them before deploying, run `bunx emdash migrate --status --d1 821d61fd-cffc-4683-8729-9c4e53103caf --account-id 27545095cf091397123f110c37709faf` with `CLOUDFLARE_API_TOKEN` set (see [core migrations](https://docs.emdashcms.com/deployment/core-migrations/)).
 
