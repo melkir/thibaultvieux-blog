@@ -19,19 +19,19 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.0",
-    "@astrojs/react": "^7.0.0",
+    "@astrojs/react": "^7.1.11",
     "@emdash-cms/cloudflare": "1.7.1",
     "@shikijs/core": "^4.6.1",
     "@shikijs/engine-javascript": "^4.6.1",
     "@shikijs/langs": "^4.6.1",
     "@shikijs/themes": "^4.6.1",
-    "astro": "^7.5.1",
+    "astro": "^7.5.3",
     "emdash": "1.7.1",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.10",
+    "@astrojs/check": "^0.9.12",
     "@cloudflare/workers-types": "^5.20260820.1",
     "cf": "^1.1.0",
     "lightningcss": "^1.33.0"
